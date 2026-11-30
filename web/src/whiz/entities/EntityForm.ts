@@ -69,6 +69,9 @@ export default class EntityForm<T extends EntityFormProps = EntityFormProps>  ex
     getEntity() {
         return this._entity;
     }
+    getEntityId() {
+        return this.props.entityId;
+    }
     isForEditing() {
         return !!this.props.entity || !!this.props.entityId;
     }

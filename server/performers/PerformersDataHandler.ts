@@ -10,6 +10,7 @@ import { FindQueryResult, UpdateQueryResult } from "shared/whiz/entities/QueryDe
 import StringUtil from "shared/whiz/util/StringUtil";
 import { GcpConfig } from "../gcp/GcpDefs";
 import { FileDescriptor } from "../cloud/CloudDefs";
+import sanitizeHtml from 'sanitize-html';
 
 const PerformerEntityType = "touring.performer";
 const GcpImageUrl = `https://storage.googleapis.com/${GcpConfig.bucketName}/{0}`;
@@ -46,6 +47,9 @@ export default class PerformersDataHandler extends EntitiesDataHandler {
         if (entity.image_bucket_file_name === null) {
             await this._deleteImageFile(query.getEntityId(), context);
         }
+        if (entity.bio) {
+            entity.bio = this._sanitizeHtml(entity.bio);
+        }
     }
     private async _uploadImageFile(files: FileDescriptor[], context: ControllerContext) {
         if (files.length > 1) {
@@ -80,6 +84,15 @@ export default class PerformersDataHandler extends EntitiesDataHandler {
             counter++;
         }
         return `${slug}-${counter}`;
+    }
+    private _sanitizeHtml(html: string): string {
+        const sanitized = sanitizeHtml(html, {
+            allowedTags: [ "p", "div", "ul", "ol", "li", "b", "i", "a", "br" ],
+            allowedAttributes: {
+                'a': [ 'href', 'target' ]
+            }
+        });
+        return sanitized;
     }
     private _getSlugForName(name: string): string {
         return name

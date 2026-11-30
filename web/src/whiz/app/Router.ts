@@ -178,7 +178,7 @@ class Router {
    private _encodeParam(str) {
       let result = btoa(str);
       if (result) {
-         // replace / by * (which is not part of the base64 chars because / causes an issue with Backbone
+         // replace / by * (which is not part of the base64 chars because / causes an issue with 
          // route matching
          result = result.replace(/\//g, "*");
       }

@@ -10,6 +10,7 @@ import { EntityField, SemanticType } from "shared/whiz/entities/EntityField";
 import AppUtil from "../whiz/app/AppUtil";
 import { msg, str } from '@lit/localize';
 import AppStateManager from "../whiz/app/AppStateManager";
+// ezez needs to support editing the name, email etc
 
 const UserExistsError = msg("There is already a performer with this email. Use the login link if you already have an account.");
 const NewAccountSuccess = msg("Your account has been created successfully. Welcome to Pepits Touring!");
@@ -39,7 +40,7 @@ export default class NewPerformerPage extends BaseComponent {
                 semanticType: SemanticType.Password,
                 formField: {
                     attributes: {
-                        hint: msg(str`At least ${MinPasswordLength} charactrers`), // ezez test
+                        hint: msg(str`At least ${MinPasswordLength} charactrers`),
                         autocomplete: "new-password"
                     }
                 },

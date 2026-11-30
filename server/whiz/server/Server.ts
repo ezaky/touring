@@ -115,16 +115,16 @@ export default class Server {
       }
    }
    private _initInitialPage() {
-      const sendInitialPage = (req, res) => {
-         return res.sendFile(ServerUtil.normalizeWebPath(this._appExtension.initialPagePath))
-      };
       let uris = ["/"];
       if (this._appExtension.initialPageUris) {
          uris = uris.concat(this._appExtension.initialPageUris);
       }
       for (const uri of uris) {
-         this._app.get(uri, sendInitialPage);
+         this._app.get(uri, this._sendInitialPage);
       }
+   }
+   private _sendInitialPage = (req, res) => {
+         return res.sendFile(ServerUtil.normalizeWebPath(this._appExtension.initialPagePath))
    }
    private _initControllers() {
       let controllerExtensions: ControllerExtension[] = PluginsManager.getExtensions(ControllersPointId) as ControllerExtension[];
@@ -172,12 +172,18 @@ export default class Server {
       this._app.use(multer({storage: storage}).any());
    }
    private _checkLogin = async (req, res, next) => {
-      // console.log(`*** _checkLogin: ${req.path}${ControllersManager.isPublicUri(req.path) ? " (public)" : ""}`);
       if (!ControllersManager.isPublicUri(req.path) && !await SessionsManager.getUserData(req, res)) {
-         ResponseUtil.sendError({httpStatus: UnauthorizedStatus}, req, res);
+         if (await this._isSupportedPath(req.path)) {
+            this._sendInitialPage(req, res);
+         } else {
+            ResponseUtil.sendError({httpStatus: UnauthorizedStatus}, req, res);
+         }
          return;
       }
       next();
+   }
+   private _isSupportedPath(path: string) {
+      return false; // ezez
    }
    private _listen() {
       let serverOptions = {};

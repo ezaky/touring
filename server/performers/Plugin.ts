@@ -1,4 +1,4 @@
-import { WhizPlugin, AppExtension, AppsPointId, PluginConst, PageExtension, MainPagePointId, EntityTypeExtension, EntityTypesPointId, UnhostedPagesPointId} from "shared/whiz/plugins/PluginDefs";
+import { WhizPlugin, PluginConst, PageExtension, EntityTypeExtension, EntityTypesPointId, UnhostedPagesPointId} from "shared/whiz/plugins/PluginDefs";
 import { ControllerExtension, ControllersPointId } from "../whiz/plugins/ServerPluginDefs.js";
 import { EntityRelationType } from "shared/whiz/entities/EntityRelationField.js";
 
@@ -46,6 +46,7 @@ const Plugin:WhizPlugin = {
             }],
             label: "Date"
         },
+
         <ControllerExtension> {
             pointId: ControllersPointId,
             id: "touring.performers.new_performer_controller",
@@ -54,6 +55,16 @@ const Plugin:WhizPlugin = {
             method: "Post",
             isPublic: true
         },
+        <ControllerExtension> {
+            pointId: ControllersPointId,
+            id: "touring.performers.performer_public",
+            url: "/touring/performer-public",
+            module: () => import("./PerformerPublicController.js"), 
+            method: "Get",
+            dbConnection: true,
+            isPublic: true
+        },
+
         <PageExtension> {
             pointId: UnhostedPagesPointId,
             id: "touring.website.new_performer_page",

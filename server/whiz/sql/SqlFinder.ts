@@ -113,7 +113,8 @@ export default class SqlFinder {
             if (parseJson) {
                 jsonFieldPaths.push(selectField.alias || selectField.field);
             }
-            if (field.type === FieldType.Date && selectField.func && QueryFunctionUtil.isDateAggregate(selectField.func)) {
+            if ((field.type === FieldType.DateTime || field.type === FieldType.Date) 
+                    && selectField.func && QueryFunctionUtil.isDateAggregate(selectField.func)) {
                 dateFieldInfos.push({
                     fieldPath: fieldInfo.fieldPath,
                     fieldInfo: fieldInfo,

@@ -6,7 +6,7 @@ import pathlib from "path";
 import EnvUtil from "../util/EnvUtil";
 import { AppConst } from "shared/app/AppDefs";
 
-const ServerBaseUrlDev = "https://29c3-2a01-cb1c-e05-d700-2487-578d-13c4-c313.ngrok-free.app";
+const ServerBaseUrlDev = "https://d677-2a01-cb1c-531-5500-f145-2034-96f6-c6f9.ngrok-free.app";
 
 let _rootPath;
 

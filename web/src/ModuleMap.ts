@@ -6,9 +6,11 @@ const ModuleMap: {[key: string]: ModuleSpec} = {
     "performers/PerformerPage": () => import("./performers/PerformerPage"),
     "performers/TourStopForm": () => import("./performers/TourStopForm"),
     "performers/GeoPlaceFormField": () => import("./performers/GeoPlaceFormField"),
+    "fans/FanPage": () => import("./fans/FanPage"),
     "test/TestPage": () => import("./test/TestPage"),
     "website/HomePage": () => import("./website/HomePage"),
     "website/NewPerformerPage": () => import("./website/NewPerformerPage"),
+    "website/UnsubscribePage": () => import("./website/UnsubscribePage"),
 
     "whiz/renderers/DateRenderer": () => import("./whiz/renderers/DateRenderer"),
     "whiz/renderers/BooleanRenderer": () => import("./whiz/renderers/BooleanRenderer"),

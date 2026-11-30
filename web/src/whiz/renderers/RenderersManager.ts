@@ -9,6 +9,7 @@ import { html } from "lit-html";
 import EnumRenderer from "./EnumRenderer";
 
 let rendererModuleKeysByType = {
+    [FieldType.DateTime]: "whiz/renderers/DateRenderer",
     [FieldType.Date]: "whiz/renderers/DateRenderer",
     [FieldType.Boolean]: "whiz/renderers/BooleanRenderer"
  };

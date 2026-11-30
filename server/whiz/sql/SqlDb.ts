@@ -122,13 +122,13 @@ export default abstract class SqlDb extends Database {
     }
     getSqlValue(value: any, fieldInfo: EntityFieldInfo) {
         const type = fieldInfo.field.type;
-        if (type === FieldType.Date) {
+        if (type === FieldType.DateTime) {
             if (!_.isNumber(value)) {
                 throw new Error(`Expected a number for the date value of '${fieldInfo.fieldPath}', but got ${JSON.stringify(value)}`);
             }
             return DateUtil.getISOString(value);
         }
-        return value;   
+        return value;
     }
    public adjustDateFromQuery(dateValue: string, selectField: QueryField, fieldInfo: EntityFieldInfo) {
       let func = selectField.func;

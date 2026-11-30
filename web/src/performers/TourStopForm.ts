@@ -50,6 +50,9 @@ export default class TourStopForm extends EntityForm<TourStopFormProps> {
     async onSubmit(submitSpec: DialogSubmitSpec) {
         const dateRange = submitSpec.values["$date_range"];
         for (let tourStop of this.props.tourStops) {
+            if (this.isForEditing() && tourStop.id == this.getEntityId()) {
+                continue;
+            }
             if (tourStop.start_date <= dateRange.to && tourStop.end_date >= dateRange.from) {
                 const error = msg(str`These dates are overlapping the stop in ${tourStop.place.name} (${DateUtil.formatDateRange(tourStop.start_date, tourStop.end_date)})`);
                 submitSpec.form.setFieldError("$date_range", error);
@@ -60,12 +63,22 @@ export default class TourStopForm extends EntityForm<TourStopFormProps> {
     }
     protected getCreationEntity(newEntity: Entity): Entity {
         newEntity = {...newEntity};
-        const range = newEntity["$date_range"];
-        delete newEntity["$date_range"];
         newEntity.performer_id = this.props.performerId;
-        newEntity.start_date = range.from;
-        newEntity.end_date = range.to;
+        this._adjustRangeFields(newEntity);
         return newEntity;
+    }
+    protected getUpdateEntity(entity: Entity): Entity {
+        entity = {...super.getUpdateEntity(entity)};
+        this._adjustRangeFields(entity);
+        return entity;
+    }
+    private _adjustRangeFields(entity: Entity) {
+        const range = entity["$date_range"];
+        delete entity["$date_range"];
+        if (range) {
+            entity.start_date = range.from;
+            entity.end_date = range.to;            
+        }
     }
 }
 customElements.define("tour-stop-form", TourStopForm);

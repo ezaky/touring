@@ -114,7 +114,7 @@ export default class SqlPersister {
         });
         let sql = StringUtil.substitute(UpdateSql, sqlInfo.tableName, columns.join(","), whereSql);
         let sqlResult = await this._getSqlDb().executeSql(sql, this._query.getContext());
-        return {affectedCount: sqlResult.affectedRows};
+        return {affectedCount: sqlResult.affectedRows || 0};
     }
     private _getPersistSqlInfo() {
         let query:PersistQuery = <PersistQuery>this._query;

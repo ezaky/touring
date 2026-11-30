@@ -1,4 +1,13 @@
+import { Extension, ModuleSpec } from "../whiz/plugins/PluginDefs"
+
 export const AppConst = {
     devWebUrl: "http://localhost:8080",
-    productionUrl: "https://www.touring.pepits.app"
+    productionUrl: "https://www.touring.pepits.app",
+    jobHandlersPointId: "gem.jobHandlers"
+}
+export interface JobHandlerExtension extends Extension {
+    // the class implementing JobHandler
+    module?: ModuleSpec,
+    // the uri in the Google cloud api url
+    uri: string
 }

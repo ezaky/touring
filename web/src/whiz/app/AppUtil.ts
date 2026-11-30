@@ -2,6 +2,8 @@ import WaToast, { ToastCreateOptions } from "@web.awesome.me/webawesome-pro/dist
 import { AppConst } from "./AppDefs";
 import PluginsManager from "shared/whiz/plugins/PluginsManager";
 import { AppExtension, AppsPointId } from "../plugins/WebPluginDefs";
+import { CommandSpec } from "../commands/CommandDefs";
+import LocalizationManager from "./LocalizationManager";
 
 export default class AppUtil {
     static appToast: WaToast;
@@ -75,5 +77,24 @@ export default class AppUtil {
     }
     static navigateToApp() {
         window.location.href = PluginsManager.getSingleExtension<AppExtension>(AppsPointId).appUrlPath;
+    }
+    static getLangCommand(): CommandSpec {
+        return {
+            icon: "earth-americas",
+            cssClass: "header-icon-btn",
+            commandSpecs: LocalizationManager.getLangEnumItems().map(item => {
+                return {
+                    label: item.label,
+                    handler: this._handleLangCommand
+                }
+            })
+        }
+    }
+    private static _handleLangCommand = (commandSpec: CommandSpec) => {
+        const lang = LocalizationManager.getLangEnumItems().find(item => item.label === commandSpec.label)?.value;
+        if (lang) {
+            LocalizationManager.setLang(lang);
+            window.location.reload();
+        }
     }
 }

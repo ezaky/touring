@@ -5,43 +5,46 @@ import * as _ from "lodash-es";
 import "./PerformerProfile.css";
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
 import '@web.awesome.me/webawesome-pro/dist/components/file-input/file-input.js';
-import QueryCommand from "../whiz/entities/QueryCommand";
+import '@web.awesome.me/webawesome-pro/dist/components/tooltip/tooltip.js';
+import QueryCommand, { QueryCommandProps } from "../whiz/entities/QueryCommand";
 import { Entity, QueryType } from "shared/whiz/entities/QueryDefs";
-import '@github/markdown-toolbar-element';
+import "../whiz/components/HtmlEditor";
+import ObjectUtil from "shared/whiz/util/ObjectUtil";
+import RenderingUtil from "../whiz/renderers/RenderingUtil";
 
 const PerformerEntityType = "touring.performer";
-
 const ImageFiles = "image/png, image/webp, image/gif, image/jpeg";
-const BioRows = 15;
 
 export interface PerformerProfileProps {
     performerId
 }
 
 export default class PerformerProfile extends BaseComponent<PerformerProfileProps> { 
-    private _imageUrl: string;
+    private _performer: Entity;
+    private _bioChanged = false;
 
     async loadData() {
         let command = new QueryCommand({
             querySpec: {
                 entityTypeId: PerformerEntityType,
                 entityId: this.props.performerId,
-                fields: ["$image_url"],
+                fields: ["$image_url", "bio"],
             }
         });
-        this._imageUrl = (await command.execute()).data["$image_url"];
+        this._performer = (await command.execute()).data;
     }
 
     render() {  
+        const imageUrl = this._performer["$image_url"]
         renderLit(html`
             <section class="gem-section">
                 <div class="section-header">
                     <h2 class="section-title">${msg("Profile")}</h2>
-                    <div class="section-subtitle">${msg("Shown on your public sign-up page.")}</div>
+                    <div class="section-subtitle">${msg("The image and bio are shown on your public sign-up page.")}</div>
                 </div>
                 <div class="profile-content">
                     <div class="image-container">
-                        ${this._imageUrl 
+                        ${imageUrl 
                             ? html`
                                 <img @click=${this._handleEditImageCommand}/>
                                 <div class="profile-image-actions">
@@ -61,15 +64,19 @@ export default class PerformerProfile extends BaseComponent<PerformerProfileProp
                         <input type="file" accept="${ImageFiles}" hidden style="display: none"/>
                     </div>
                     <div class="bio-text-container">
-                        <textarea id="performer-bio" placeholder="Your bio goes here..." rows="${BioRows}" class="bio-input"></textarea>
+                        <html-editor id="bio-editor" .props=${{value: this._performer.bio}}></html-editor>
+                        <wa-tooltip for="bio-editor" trigger="manual">${msg("Saved")}</wa-tooltip>
                     </div>
                 </div>
             </section>
         `, this);
-        if (this._imageUrl) {
-            this.querySelector<any>(".image-container img").src = this._imageUrl;
+        if (imageUrl) {
+            this.querySelector<any>(".image-container img").src = imageUrl;
         }
         this.querySelector("input[type=file]").addEventListener("change", this._onProfileImageChange);
+        const bioElem = this.querySelector<any>("html-editor");
+        bioElem.addEventListener("focusout", this._onBioFocusOut);
+        bioElem.addEventListener("change", this._onBioChanged);
     }
     
     private _handleEditImageCommand = (e) => {
@@ -81,37 +88,49 @@ export default class PerformerProfile extends BaseComponent<PerformerProfileProp
         if (!file) {
             return
         }
-        console.log(`image size: ${file.size}`); // ezez
+        // console.log(`image size: ${file.size}`);
         const formData = new FormData();
         formData.append("profileImage", file); // name doesn't matter
-        let command = new QueryCommand<QueryType.Update>({
-            queryType: QueryType.Update,
-            querySpec: {
-                entityTypeId: PerformerEntityType,
-                entityId: this.props.performerId,
-                entity: {}
-            },
+        await this._updatePerformer({}, {
             formData,
             monitorElem: this.querySelector(".image-container"),
-            successMessage: null
         });
-        await command.execute();
-        this.refresh();
     }
     private _handleRemoveImage = async () => {
-        let command = new QueryCommand<QueryType.Update>({
+        await this._updatePerformer({image_bucket_file_name: null}, {
+            monitorElem: this.querySelector(".image-container"),
+            confirmationMessage: msg("Are you sure you want to remove the profile image?")
+        });
+    }
+    private _onBioFocusOut = async(e) => {
+        if (!this._bioChanged) {
+            return;
+        }
+        const bioElem = this.querySelector<any>("html-editor");
+        if (e.relatedTarget && bioElem.contains(e.relatedTarget)) {
+            return;
+        }
+        await this._updatePerformer({bio: bioElem.value}, {});
+        this._bioChanged = false;
+        RenderingUtil.showNotificationTooltip(this.querySelector(".bio-text-container wa-tooltip"));
+    }
+    private _onBioChanged = () => {
+        this._bioChanged = true;
+    }
+    private async _updatePerformer(entity: Entity, commandProps: Partial<QueryCommandProps<QueryType.Update>>, options?: {refresh: boolean}) {
+        let command = new QueryCommand<QueryType.Update>(ObjectUtil.extendDeep({}, commandProps, {
             queryType: QueryType.Update,
             querySpec: {
                 entityTypeId: PerformerEntityType,
                 entityId: this.props.performerId,
-                entity: {image_bucket_file_name: null}
+                entity: entity
             },
-            monitorElem: this.querySelector(".image-container"),
-            confirmationMessage: msg("Are you sure you want to remove the profile image?"),
             successMessage: null
-        });
+        }));
         await command.execute();
-        this.refresh();
+        if (options?.refresh !== false) {
+            this.refresh();
+        }
     }
 }
 customElements.define("performer-profile", PerformerProfile);

@@ -182,6 +182,7 @@ static showDialog(props: DialogProps, cssClass?: string): Dialog {
         this._submitted = true;
         this.props.isModal && (this.querySelector("wa-dialog").open = false);
         if (this._promiseResolve) {
+            (response === undefined) && (response = values);
             this._promiseResolve(response);
             this._promiseResolve = null;
         }

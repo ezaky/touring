@@ -1,0 +1,53 @@
+html-editor {
+  display: block;
+}
+html-editor:focus-within {
+  outline: var(--wa-focus-ring);
+  outline-offset: var(--wa-focus-ring-offset);
+}
+html-editor .pell-content {
+    height: auto;
+    max-height: 500px;
+    min-height: 250px;
+    padding: 16px;
+}
+html-editor .pell-actionbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: #f9f7f2;
+  border-bottom: 1px solid #e5e2dc;
+  font-size: 0.9rem
+}
+html-editor .pell-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #4b5563;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+html-editor .pell-button:hover {
+  background: #ece8df;
+  color: #111827;
+}
+/* Active state toggled automatically by Pell when cursor is inside bold/italic/list */
+html-editor .pell-button-selected {
+  background: #e2ddd2;
+  border-color: #cfc8b8;
+  color: #111827;
+}
+/* Add a divider before the Link button (5th button) */
+html-editor .pell-button:nth-child(5) {
+  margin-left: 6px;
+  padding-left: 10px;
+  border-left: 1px solid #e2ddd2;
+  border-radius: 0 6px 6px 0; /* optional: avoids sharp left corner on hover/active */
+}

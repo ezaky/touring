@@ -19,7 +19,18 @@ export default class StringUtil {
       });
       return result;
    }
-
+    /**
+     * Substitutes the {{name}} tokens by the corresponding object value.
+     * For example, substitute("Saving the document '{documentName}'", {documentName: "myDocument"}) returns
+     * "Saving the document 'myDocument'".
+     */
+   static renderTemplate(template: string, values: {[key: string]: any}): string {
+      return template.replace(/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g, (match, key: string) => {
+         let value = values[key];
+         (value == null) && (value = "");
+         return String(value);
+      });
+   }
    /**
     * Create a default label for the given id.
     * For example, given emailAddress it returns Email Address.

@@ -1,12 +1,13 @@
 export default class GeoUtil {
-    private static _languageCode;
+    private static _langCode;
     private static _countryCode;
     
-    static getBrowserLanguageCode(): string {
-        if (this._languageCode === undefined) {
-            this._languageCode = navigator.language.split("-")[0]?.toLowerCase() || null;
+    static getBrowserLangCode(): string {
+        if (this._langCode === undefined) {
+            const lang = navigator.languages?.[0] || navigator.language || "en";
+            this._langCode = lang.split("-")[0]?.toLowerCase() || null;
         }
-        return this._languageCode;
+        return this._langCode;
     }
     static getBrowserCountryCode(): string {
         if (this._countryCode === undefined) {

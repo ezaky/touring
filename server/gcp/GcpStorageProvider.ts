@@ -64,7 +64,6 @@ export default class GcpStorageProvider implements CloudStorageProvider {
         return lastItem.substring(index+1);
     }
     private _generateBucketFileName(filename, context: ControllerContext): string {
-        // ezez * Put dev files in dev folder
         let name = `${StringUtil.randomStr()}_${filename.toLowerCase().replace(/\s/g, "_")}`;
         if (EnvUtil.isDev()) {
             name = `dev/${name}`;

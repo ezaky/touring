@@ -9,6 +9,7 @@ import ObjectUtil from "shared/whiz/util/ObjectUtil";
 export default abstract class FormField<T extends FormFieldProps = FormFieldProps> extends BaseComponent<T> {
     initProps(props: T): void {
         super.initProps(props);
+        this.classList.add("whiz-form-field");
         const field = props.field;
         if (!field.label) {
             ObjectUtil.extendDeep(field, {
@@ -26,7 +27,7 @@ export default abstract class FormField<T extends FormFieldProps = FormFieldProp
         let formField = field.formField || {};
         let attributes = formField.attributes || {};
         let extras: any = {
-            class: "entity-form-field"
+            class: "whiz-wa-form-field"
         };
         if (field.label) {
             extras.label = field.label;
@@ -63,7 +64,7 @@ export default abstract class FormField<T extends FormFieldProps = FormFieldProp
         `;
     }
     setError(error: string) {
-        const inputElem = this.querySelector<any>(".entity-form-field");
+        const inputElem = this.querySelector<any>(".whiz-wa-form-field");
         inputElem.setCustomValidity(error);
         inputElem.reportValidity();
         if (error) {

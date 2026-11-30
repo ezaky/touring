@@ -5,6 +5,9 @@ import * as _ from "lodash-es";
 import argon2 from 'argon2';
 import DbManager from "../whiz/entities/DbManager";
 import LoginManager from "../whiz/sessions/LoginManager";
+import EnvUtil from "../whiz/util/EnvUtil";
+import EmailSender, { EmailSenderType } from "../app/EmailSender";
+import { ServerAppConst } from "../app/ServerAppDefs";
 
 const PerformerEntityType = "touring.performer";
 
@@ -34,30 +37,29 @@ export default class NewPerformerController {
             email: params.email,
             password: params.password
         }});
-        /* ezez
-        if (EnvUtil.isProduction()) {
-            new EmailSender().send({
-                    resendOptions: {
-                        subject: "Tenant Created",
-                        to: [ServerAppConst.adminEmail]
-                    },
-                    text: `The following tenant has been created:\n\n${JSON.stringify(tenant)}`,
-                    senderType: EmailSenderType.Admin,
-                    isPlainText: true
-                });
-        }
-        */
         return {performerId: response.performerId}
     }
     private async _persistNewPerformer(params, context: ControllerContext) {
-        const response = await context.db.create({
-            entityTypeId: PerformerEntityType,
-            entity: {
+        const entity = {
                 name: params.name,
                 email: params.email,
                 password: await argon2.hash(params.password)
-            }
+        }
+        const response = await context.db.create({
+            entityTypeId: PerformerEntityType,
+            entity
         }, context);
+        if (EnvUtil.isProduction()) {
+            new EmailSender().send({
+                resendOptions: {
+                    subject: "Performer Created",
+                    to: [ServerAppConst.adminEmail]
+                },
+                text: `The following performer has been created:\n\n${JSON.stringify(_.omit(entity, "password"))}`,
+                senderType: EmailSenderType.Admin,
+                isPlainText: true
+            });
+        }
         return {entityId: response.entityId}
     }
 }

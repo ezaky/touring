@@ -13,19 +13,23 @@ import PluginsManager from 'shared/whiz/plugins/PluginsManager';
 import { msg } from '@lit/localize';
 import LocalizationManager from '../whiz/app/LocalizationManager';
 import { CommandSpec } from '../whiz/commands/CommandDefs';
-import Router from '../whiz/app/Router';
 import AppUtil from '../whiz/app/AppUtil';
-import SessionsManager from '../whiz/app/SessionsManager';
 import AppStateManager from '../whiz/app/AppStateManager';
+import WebsiteHeaderProvider from '../website/WebsiteHeaderProvider';
+import AppHeaderProvider from './AppHeaderProvider';
 
 const AppName = "Pepits Touring";
 const WebsiteHomePageId = "touring.website.home_page";
+const FanPageId = "touring.rootPages.fan_page";
+const UnsubscribePageId = "touring.website.unsubscribe_page";
 const CreationMessageKey = "touring.initial_message";
+const UnsubscribeUrlPath = "/unsubscribe";
 
 export default class MainPage extends BaseComponent {
     private _hostRenderer: ExtensionHostRenderer;
     private _urlPath: string;
     private _isApp: boolean;
+    private _isFan: boolean;
 
     initProps(props: any): void {
         super.initProps(props);
@@ -33,10 +37,13 @@ export default class MainPage extends BaseComponent {
         this._urlPath = window.location.pathname;
 
         this._isApp = this._urlPath === PluginsManager.getSingleExtension<AppExtension>(AppsPointId)?.appUrlPath;
+        if (!this._isApp) {
+            this._isFan = this._urlPath !== "/";
+        }
     }
 
     async loadData() {
-        await LocalizationManager.initializeLanguage();
+        await LocalizationManager.initializeLang();
     }
     render() {
         const message = AppStateManager.getValue(CreationMessageKey);
@@ -64,45 +71,10 @@ export default class MainPage extends BaseComponent {
         this._hostRenderer.hostDisconnected();
     }
     private _renderHeader = () => {
-        const commands: CommandSpec[] = [
-            {
-                label: msg("Log in"),
-                buttonAttrs: {
-                    appearance: "plain",
-                    variant: "neutral"
-                },
-                handler: this._handleLoginCommand
-            },
-            {
-                label: msg("Sign up"),
-                buttonAttrs: {
-                    appearance: "accent",
-                    variant: "brand"
-                },
-                handler: this._handleNewPerformerCommand
-            }
-        ];
-        if (SessionsManager.isDev()) {
-            if (this._isApp) {
-                commands.push({
-                    label: "Test",
-                    buttonAttrs: {
-                        appearance: "plain",
-                        variant: "neutral"
-                    },
-                    handler: this._handleTestCommand
-                });
-            }
-            commands.push({
-                icon: "earth-americas",
-                cssClass: "header-icon-btn",
-                commandSpecs: LocalizationManager.getLanguageEnumItems().map(item => {
-                    return {
-                        label: item.label,
-                        handler: this._handleLanguageCommand
-                    }
-                })
-            });
+        let commands: CommandSpec[];
+        if (!this._isFan) {
+            const provider: any = this._isApp ? new AppHeaderProvider() : new WebsiteHeaderProvider();
+            commands = provider.getCommands();
         }
         let template = html`
             <div class="main-header">
@@ -111,9 +83,11 @@ export default class MainPage extends BaseComponent {
                         <wa-icon name="gem" variant="light" class="logo-icon"></wa-icon><div class="app-name">${AppName}</div>
                     </div>
                 </div>
-                <div class="header-right">
-                    <whiz-commands .props=${{commands: commands}}></whiz-commands>
-                </div>
+                ${commands ? html`
+                    <div class="header-right">
+                        <whiz-commands .props=${{commands: commands}}></whiz-commands>
+                    </div>
+                ` : ""}
             </div>
         `;
         renderLit(template, <any>this.querySelector(`.main-page [slot="header"]`));
@@ -128,37 +102,22 @@ export default class MainPage extends BaseComponent {
         if (extension) {
             props = _.extend(props || {}, {extension: extension});
         }
-        // this._renderHeader(); // ezez clear the previeous page commands etc
         await WebModuleLoader.loadPage(spec.pageId, props, containerElem);
     }
     private _getFirstPageId() {
         if (this._isApp) {
             return null;
         }
-        return WebsiteHomePageId;
-    }
-    private _handleLanguageCommand = (commandSpec: CommandSpec) => {
-        const language = LocalizationManager.getLanguageEnumItems().find(item => item.label === commandSpec.label)?.value;
-        if (language) {
-            LocalizationManager.setLanguage(language);
-            this.refresh();
+        if (this._urlPath === UnsubscribeUrlPath) {
+            return UnsubscribePageId;
         }
-    }
-    private _handleLoginCommand = () => {
-        AppUtil.navigateToApp();
-    }
-    private _handleNewPerformerCommand = () => {
-        Router.navigate({
-            pageId: "touring.website.new_performer_page"
-        });
+        if (this._isFan) {
+            return FanPageId;
+        }
+        return WebsiteHomePageId;
     }
     private _onLogoClick() {
         window.location.href = "/";
-    }
-    private _handleTestCommand() {
-        Router.navigate({
-            pageId: "touring.rootPages.test_page"
-        });
     }
 }
 

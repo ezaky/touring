@@ -41,8 +41,10 @@ export default class PostgresDb extends SqlDb {
         super(dbExtension);
          Postgres.defaults.parseInt8 = true; // see https://github.com/brianc/node-postgres/pull/427
          // see https://github.com/brianc/node-postgres/issues/429
-         Postgres.types.setTypeParser(1114, this._parseDate);
-         Postgres.types.setTypeParser(1184, this._parseDate);
+         Postgres.types.setTypeParser(1114, this._parseDate); // TIMESTAMP
+         Postgres.types.setTypeParser(1184, this._parseDate); // TIMESTAMPTZ
+         // leave DATE types as entered
+         Postgres.types.setTypeParser(1082, (val) => val); // 1082: DATE
    }
    protected getPoolForContext(context: ControllerContext): Postgres.Pool {
       return this.getPool();
@@ -215,7 +217,10 @@ export default class PostgresDb extends SqlDb {
             type = FieldType.Boolean;
             break;
          }
-         case "timestamp":
+         case "timestamp": {
+            type = FieldType.DateTime;
+            break;
+         }
          case "date": {
             type = FieldType.Date;
             break;

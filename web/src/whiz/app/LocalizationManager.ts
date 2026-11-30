@@ -4,7 +4,7 @@ import AppStateManager from './AppStateManager';
 import { EnumItem } from 'shared/whiz/entities/EntityField';
 import GeoUtil from '../util/GeoUtil';
 
-const LanguageKey = "touring.language";
+const LangKey = "touring.lang";
 
 class LocalizationManager {
     private _getLocaleFn;
@@ -19,23 +19,23 @@ class LocalizationManager {
         this._getLocaleFn = config.getLocale;
         this._setLocaleFn = config.setLocale;
     }
-    async initializeLanguage() {
-        let language = AppStateManager.getValue(LanguageKey);
-        if (!language) {
-            language = GeoUtil.getBrowserLanguageCode();
+    async initializeLang() {
+        let lang = AppStateManager.getValue(LangKey);
+        if (!lang) {
+            lang = GeoUtil.getBrowserLangCode();
         }
-        if (!allLocales.includes(<any>language)) {
+        if (!allLocales.includes(<any>lang)) {
             return;
         }
-        await this._setLocaleFn(language);
+        await this._setLocaleFn(lang);
     }
-    getLanguage() {
+    getLang() {
         return this._getLocaleFn();
     }
-    setLanguage(language) {
-        AppStateManager.setValue(LanguageKey, language);
+    setLang(lang) {
+        AppStateManager.setValue(LangKey, lang);
     }
-    getLanguageEnumItems(): EnumItem[] {
+    getLangEnumItems(): EnumItem[] {
         return [
             {value: "en", label: "English"},
             {value: "fr", label: "Français"}

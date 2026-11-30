@@ -89,6 +89,7 @@ export default class Form extends BaseComponent<FormProps> {
             case FieldType.Number: {
                 return "whiz/forms/NumberFormField"
             }
+            case FieldType.DateTime:
             case FieldType.Date: {
                 return "whiz/forms/DateFormField"
             }

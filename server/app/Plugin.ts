@@ -1,5 +1,6 @@
 import { WhizPlugin, AppExtension, AppsPointId, PluginConst, PageExtension, MainPagePointId, EntityTypeExtension, EntityTypesPointId} from "shared/whiz/plugins/PluginDefs";
 import { DbPointId, LoginProviderExtension, LoginProvidersPointId, SqlDbExtension } from "../whiz/plugins/ServerPluginDefs.js";
+import { AppConst, JobHandlerExtension } from "shared/app/AppDefs.js";
 
 const Plugin:WhizPlugin = {
     id: "touring.app",
@@ -19,7 +20,7 @@ const Plugin:WhizPlugin = {
             loginPageId: "touring.loginPage",
             publicPath: "",
             initialPagePath: "index.html",
-            initialPageUris: ["/app"],
+            initialPageUris: ["/app", "/unsubscribe"],
             appUrlPath: "/app"
         },
         <SqlDbExtension> {
@@ -40,6 +41,12 @@ const Plugin:WhizPlugin = {
             pointId: LoginProvidersPointId,
             id: "touring.loginProvider",
             module: () => import("./LoginProvider.js"),
+        },
+        <JobHandlerExtension> {
+            pointId: AppConst.jobHandlersPointId,
+            id: "gem.app.expired_states", // do not change this because it needs to match the jobs created in GCP
+            module: () => import("./ExpiredStatesMonitor.js"),
+            uri:"expired-states"
         },
         <EntityTypeExtension> {
             pointId: EntityTypesPointId,

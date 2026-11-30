@@ -5,13 +5,13 @@ import SessionsManager from "../whiz/app/SessionsManager";
 import QueryCommand from "../whiz/entities/QueryCommand";
 import { AppConst } from "shared/app/AppDefs";
 import * as _ from "lodash-es";
-import AsyncUtil from "shared/whiz/util/AsyncUtil";
 import "./PerformerPage.css";
 import { Entity } from "shared/whiz/entities/QueryDefs";
 import "./TourStops";
 import "./PerformerProfile";
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
 import '@web.awesome.me/webawesome-pro/dist/components/tooltip/tooltip.js';
+import RenderingUtil from "../whiz/renderers/RenderingUtil";
 
 const PerformerEntityType = "touring.performer";
 
@@ -36,11 +36,9 @@ export default class PerformerPage extends BaseComponent {
         }
         this.classList.add("gem-page");
         renderLit(html`
-            <main>
-                ${this._renderHeader()}
-                <tour-stops .props=${{performerId: this._performer.id}}></tour-stops>
-                <performer-profile .props=${{performerId: this._performer.id}}></performer-profile>
-            </main>
+            ${this._renderHeader()}
+            <tour-stops .props=${{performerId: this._performer.id}}></tour-stops>
+            <performer-profile .props=${{performerId: this._performer.id}}></performer-profile>
         `, this);
     }
     private _renderHeader() {
@@ -61,10 +59,7 @@ export default class PerformerPage extends BaseComponent {
     }
     private _onCopyUrl = async () => {
         await navigator.clipboard.writeText(this._getPerformerUrl().toString());
-        const tooltip = this.querySelector<any>(".page-header wa-tooltip");
-        tooltip.show();
-        await AsyncUtil.sleep(1*1000);
-        tooltip.hide();
+        RenderingUtil.showNotificationTooltip(this.querySelector(".page-header wa-tooltip"));
     }
     private _getPerformerUrl(): URL {
         return new URL(`${SessionsManager.isDev() ? AppConst.devWebUrl : AppConst.productionUrl}/${this._performer.slug}`);

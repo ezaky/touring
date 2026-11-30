@@ -1,0 +1,91 @@
+fan-page {
+    --card-width: 520px; 
+    --image-width: 250px;
+}
+fan-page .fan-card {
+  width: 100%;
+  max-width: var(--card-width);
+  padding: var(--wa-space-xl);
+  margin: 0 auto;
+  border: 1px solid rgba(31, 31, 31, 0.08);
+  background-color: var(--wa-color-surface-raised);
+}
+fan-page .performer-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--wa-space-l);
+}
+fan-page .performer-avatar {
+  display: flex;
+  margin-bottom: var(--wa-space-m, 1rem);
+  justify-content: center;
+  align-items: center;
+}
+fan-page .performer-avatar img {
+  display: block;
+  /* Preserves full image and original aspect ratio without clipping */
+  max-width: 100%;
+  max-height: var(--image-width);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+fan-page .performer-name {
+  margin: 0 0 var(--wa-space-s);
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+fan-page .performer-subtitle {
+  margin: 0;
+  font-size: var(--wa-font-size-m);
+  color: var(--wa-color-text-quiet);
+  line-height: 1.4;
+}
+fan-page whiz-dialog .dialog-footer {
+  text-align: center;
+}
+fan-page whiz-dialog .dialog-footer wa-button {
+  width: 100%;
+}
+fan-page .form-footnote {
+  padding-top: var(--wa-space-m);
+  text-align: center;
+  font-size: var(--wa-font-size-xs);
+  color: var(--wa-color-text-quiet);
+}
+fan-page .already-subscribed {
+  padding: var(--wa-space-s);
+  border-radius: 8px;
+  background-color: #D1E7DD;
+}
+fan-page .performer-bio-container wa-divider {
+  --spacing: var(--wa-space-l);
+}
+fan-page .bio-heading {
+  margin: 0 0 var(--wa-space-s);
+  font-size: var(--wa-font-size-s);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+/* Styling for sanitized user HTML */
+fan-page .performer-bio {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--wa-color-text-normal);
+  overflow-wrap: break-word;
+}
+.performer-bio p {
+  margin: 0 0 0.75rem;
+}
+
+/* Mobile breathing room ; ezez test */
+@media (max-width: 480px) {
+  .fan-card {
+    --padding: var(--wa-space-l);
+  }
+}

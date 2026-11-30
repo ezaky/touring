@@ -7,6 +7,7 @@ import { spread } from '@open-wc/lit-helpers';
 import WebModuleLoader from "../app/WebModuleLoader";
 import * as _ from "lodash-es";
 import '@web.awesome.me/webawesome-pro/dist/components/tooltip/tooltip.js';
+import AsyncUtil from "shared/whiz/util/AsyncUtil";
 
 let _numberFormatter;
 
@@ -57,6 +58,11 @@ export default class RenderingUtil {
             <span id=${uid} class="whiz-tooltip-link">${text}</span>
             <wa-tooltip for="${uid}" placement="${options?.placement|| "top"}" class="large">${unsafeHTML(tooltip)}</wa-tooltip>
         `
+    }
+    static async showNotificationTooltip(tooltip) {
+        tooltip.show();
+        await AsyncUtil.sleep(1*1000);
+        tooltip.hide(); 
     }
     static renderTruncated(text: string, maxLen: number = 45, options?: {placement}) {
         if (text.length <= maxLen) {

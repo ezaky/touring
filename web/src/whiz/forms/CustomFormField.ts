@@ -29,7 +29,7 @@ export default abstract class CustomFormField<T extends FormFieldProps = FormFie
         let field = this.props.field;
         this.setAttribute("name", field.name);
         renderLit(html`
-            <div class="custom-form-field entity-form-field">
+            <div class="custom-form-field whiz-wa-form-field">
                 <label class="entity-field-label ${field.isRequired ? "field-required-indicator" : ""}">
                     ${field.label}
                 </label>

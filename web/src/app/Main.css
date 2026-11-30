@@ -137,20 +137,20 @@ wa-select wa-icon.label-icon {
 }
 
 .entity-field-label,
-whiz-dialog .entity-form-field::part(form-control-label)  {
+whiz-dialog .whiz-wa-form-field::part(form-control-label)  {
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     font-weight: bold;
     color: var(--wa-color-neutral-30);
 }
-whiz-dialog .entity-form-field,
-whiz-dialog .entity-form-field ::part(base),
+whiz-dialog .whiz-wa-form-field,
+whiz-dialog .whiz-wa-form-field ::part(base),
 whiz-dialog .dialog-footer wa-button::part(base) {
     font-size: 0.9rem;
 }
 whiz-dialog .entity-field-label,
-whiz-dialog .entity-form-field::part(form-control-label)  {
+whiz-dialog .whiz-wa-form-field::part(form-control-label)  {
     margin-bottom: 0.6em;
 }
 .whiz-entity-details dl.entity-fields-list {
@@ -179,9 +179,16 @@ whiz-dialog .hide-form-field-label::part(form-control-label) {
     visibility: hidden;
     height: var(--gem-focus-extra);
 }
-whiz-dialog .entity-form-field {
+whiz-dialog .whiz-wa-form-field {
+    margin-bottom: 0;
+}
+whiz-dialog .whiz-form-field {
+    display: block;
+}
+whiz-dialog .whiz-form-field:not(:last-child) {
     margin-bottom: 1.2em;
 }
+
 whiz-dialog wa-textarea[resize='auto']::part(textarea) {
     max-height: calc(5lh + 13px);
     overflow-y: auto;
@@ -218,7 +225,7 @@ whiz-commands wa-dropdown-item:not(:hover) wa-icon {
     margin: 0 auto;
     padding: 25px;
     box-sizing: border-box;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 .gem-page .gem-section whiz-dialog {
     min-width: 400px;
