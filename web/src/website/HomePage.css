@@ -8,9 +8,8 @@ home-page.gem-page .section-title {
   font-weight: 700;
   font-size: 2rem;
 }
-
 home-page .gem-section.hero-section {
-  padding: 50px 0 20px;
+  padding: 4rem 0 1.5rem;
   max-width: 800px;
   text-align: center;
 }
@@ -50,13 +49,13 @@ home-page .hero-reassurance {
   color: #6b7280;
 }
 
-home-page .how-it-works-section {
-  padding: 0 20px 80px;
+home-page .gem-section.how-it-works-section {
+  padding: 0 1rem 5rem;
 }
 home-page .steps-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.5rem;
   margin-top: 36px;
 }
 home-page .step-card {

@@ -18,7 +18,7 @@ export interface EmailSenderParams {
 
 const ResendAPIKey = process.env.RESEND_API_KEY;
 const HtmlTemplateUri = "app/email_template.html";
-const LogoUrl = "https://www.foxtrace.ai/foxtrace.png"; // ezez change
+const LogoUrl = "https://www.touring.pepits.app/pepits.png";
 
 const SenderTypeInos = {
     [EmailSenderType.Admin]: {
@@ -58,7 +58,11 @@ export default class EmailSender {
         } else {
             resendOptions.text = params.text
         }
-        await new Resend(ResendAPIKey).emails.send(resendOptions);
-        logger.info(`Sent email to ${resendOptions.to}`);
+        try {
+            await new Resend(ResendAPIKey).emails.send(resendOptions);
+            logger.info(`Sent email to ${resendOptions.to}`);
+        } catch (error) {
+            logger.error({err: error}, `Error while sending an email: ${JSON.stringify(resendOptions)}`);
+        }
     }
 }

@@ -69,6 +69,7 @@ export interface EntityTypeExtension extends Extension {
     controllerUrl?: string,
     controller?: ModuleSpec,
     dataHandler?: ModuleSpec,
+    isPublic?: boolean,
     isSoftDelete?: boolean,
     /* fields could be unspecified when inheriting from another entity type */
     fields?: EntityField[],

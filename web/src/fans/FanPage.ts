@@ -55,12 +55,10 @@ export default class FanPage extends BaseComponent {
             return;
         }
         renderLit(html`
-            <div class="gem-section">
-                <div class="fan-card">
-                    ${this._renderHeader()}
-                    ${this._renderForm()}
-                    ${this._renderBio()}
-                </div>
+            <div class="fan-card">
+                ${this._renderHeader()}
+                ${this._renderForm()}
+                ${this._renderBio()}
             </div>
         `, this);
     }

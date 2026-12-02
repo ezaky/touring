@@ -1,9 +1,11 @@
 login-page {
     display: flex;
     flex-direction: column;
+    padding: 0 2rem;
     align-items: center;
-    width: 400px;
-    margin: 120px auto;
+    width: 100%;
+    max-width: 400px;
+    margin: 7rem auto;
 }
 login-page .logo-icon {
     font-size: 46px;

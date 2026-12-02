@@ -32,7 +32,7 @@ JOIN tour_stops ts
   ON ts.performer_id = fs.performer_id
 JOIN geo_places tour_place
   ON tour_place.id = ts.place_id
-WHERE NOT fs.notified
+WHERE NOT fs.notified AND fs.active_status='Active'
     AND ST_DWithin(sub_place.location, tour_place.location, 30000)
     AND CURRENT_DATE >= (ts.start_date - INTERVAL '3 days')
     AND CURRENT_DATE <= (ts.end_date)

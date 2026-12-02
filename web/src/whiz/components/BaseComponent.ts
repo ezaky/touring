@@ -107,7 +107,7 @@ export default abstract class BaseComponent<T=any> extends HTMLElement {
         this.render(await promise, refreshParams);
         this._isRendered = true;
         this.dispatchEvent(new CustomEvent("whiz-rendered", {
-            bubbles: false, 
+            bubbles: true, 
             composed: true,
             detail: {
                 isFirstRender: isFirstRender

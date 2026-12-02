@@ -12,6 +12,7 @@ import FieldType from "shared/whiz/entities/FieldType";
 import { EntityFieldInfo } from "shared/whiz/entities/EntityType";
 import StringUtil from "shared/whiz/util/StringUtil";
 import { FindQuery, QueryFieldInfo } from "../entities/FindQuery";
+import EnvUtil from "../util/EnvUtil";
 
 const DefaultPoolSize = 5;
 const AnyAggrSql = "MIN({0})";

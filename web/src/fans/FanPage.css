@@ -10,6 +10,11 @@ fan-page .fan-card {
   border: 1px solid rgba(31, 31, 31, 0.08);
   background-color: var(--wa-color-surface-raised);
 }
+@media (max-width: 600px) {
+  fan-page .fan-card {
+    padding: var(--wa-space-l);
+  }
+}
 fan-page .performer-header {
   display: flex;
   flex-direction: column;
@@ -81,11 +86,4 @@ fan-page .performer-bio {
 }
 .performer-bio p {
   margin: 0 0 0.75rem;
-}
-
-/* Mobile breathing room ; ezez test */
-@media (max-width: 480px) {
-  .fan-card {
-    --padding: var(--wa-space-l);
-  }
 }

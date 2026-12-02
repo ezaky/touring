@@ -5,6 +5,7 @@ performer-profile .gem-section {
 }
 performer-profile .profile-content {
   display: flex;
+  flex-direction: row;
   width: 100%;
   gap: var(--wa-space-m);
 }
@@ -16,6 +17,14 @@ performer-profile .profile-content .image-container {
   max-width: 40%;
   align-items: center;
   justify-content: center;
+}
+@media (max-width: 600px) {
+  performer-profile .profile-content {
+    flex-direction: column;
+  }
+  performer-profile .profile-content .image-container {
+    max-width: 100%;
+  }
 }
 performer-profile .profile-content .image-container img {
   cursor: pointer;
@@ -49,6 +58,11 @@ performer-profile .profile-content .image-container wa-button.add-image-btn {
 performer-profile .profile-content .bio-text-container {
   flex: 1;
   min-width: 0;
+}
+@media (max-width: 600px) {
+  performer-profile .profile-content .bio-text-container html-editor .pell-content {
+    max-height: none;
+  }
 }
 performer-profile .profile-content .bio-text-container textarea {
   border: none;

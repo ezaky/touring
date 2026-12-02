@@ -8,7 +8,8 @@ export interface FormFieldProps {
     field: EntityField,
     value?: any,
     cssClass?: string,
-    extraHint?: {label: string, text: string}
+    extraHint?: {label: string, text: string},
+    hintHtml?: string
 }
 export interface TextFormFieldProps extends FormFieldProps {
     useTextarea?: boolean,

@@ -10,7 +10,6 @@ import { EntityField, SemanticType } from "shared/whiz/entities/EntityField";
 import AppUtil from "../whiz/app/AppUtil";
 import { msg, str } from '@lit/localize';
 import AppStateManager from "../whiz/app/AppStateManager";
-// ezez needs to support editing the name, email etc
 
 const UserExistsError = msg("There is already a performer with this email. Use the login link if you already have an account.");
 const NewAccountSuccess = msg("Your account has been created successfully. Welcome to Pepits Touring!");
@@ -19,6 +18,9 @@ const MinPasswordLength = 8;
 const PasswordLengthError = msg(str`Must be at least ${MinPasswordLength} characters`);
 const PasswordRepeatError = msg("Password and Confirm Password should be the same");
 const CreationMessageKey = "touring.initial_message";
+const NameDebounceTime = 300;
+const PublicUrlLabel = msg("Public Link: ");
+const EmptyPublicUrl = "-";
 
 export default class NewPerformerPage extends BaseComponent {
     render() {
@@ -27,7 +29,12 @@ export default class NewPerformerPage extends BaseComponent {
             {
                 name: "name",
                 label: msg("Name"),
-                isRequired: true
+                isRequired: true,
+                formField: {
+                    props: {
+                        hintHtml: `${PublicUrlLabel}<span class="hint-url">${EmptyPublicUrl}</span>`
+                    }
+                }
             },
             {
                 name: "email",
@@ -59,7 +66,7 @@ export default class NewPerformerPage extends BaseComponent {
             }
         ];
         const title = msg("Performer Sign Up");
-        const subTitle = msg("Free to use. Full access to all features.");
+        const subTitle = msg("Free during launch. No credit card required.");
         const submitLabel = msg("Create Account");
         let dialogProps:DialogProps = {
             formProps: {fields},
@@ -82,8 +89,15 @@ export default class NewPerformerPage extends BaseComponent {
                     ${msg("Already have an account?")} <a href="#" @click=${this._onLoginClick}>${msg("Log in")}</a>
                 </p>
             </main>
-
         `, this);
+        this.querySelector("whiz-dialog").addEventListener("whiz-rendered", this._onDialogRendered);
+    }
+    private _onDialogRendered = (e) => {
+        const element = e.srcElement;
+        if (element.getAttribute("name") !== "name") {
+            return;
+        }
+        element.addEventListener("input", _.debounce(this._onNameInput, NameDebounceTime));
     }
     private _handleSubmit = async (spec: DialogSubmitSpec) => {   
         if (!this._validateCreationFields(spec)) {
@@ -128,6 +142,26 @@ export default class NewPerformerPage extends BaseComponent {
             return false;
         }
         return true;
+    }
+    private _onNameInput = async (e) => {
+        const inputField = e.srcElement; // wa-input element
+        const name = inputField.value;
+        let hintUrl;
+        if (name) {
+            const reponse = await (new HttpCommand({
+                url: "/touring/performers/preview-url",
+                method: HttpCommand.Get,
+                params: {name}
+            })).execute();
+            hintUrl = reponse.url;
+            const parts = hintUrl.split("/");
+            parts[parts.length-1] = `<b>${parts[parts.length-1]}</b>`;
+            hintUrl = parts.join("/");
+        } else {
+            hintUrl = EmptyPublicUrl;
+        }
+        const urlElem = inputField.querySelector('.hint-url');
+        urlElem.innerHTML = hintUrl;
     }
     private _onLoginClick = () => {
         AppUtil.navigateToApp();

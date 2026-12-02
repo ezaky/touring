@@ -15,7 +15,7 @@ export default class DateRangeFormField extends FormField {
             stdAttrs.value = `${stdAttrs.value.from}/${stdAttrs.value.to}`;
         }
         renderLit(html`
-            <wa-date-input mode="range" months="2"
+            <wa-date-input mode="range" months="1"
                 ${RenderingUtil.spreadAttributes(stdAttrs)}
                 >
             </wa-date-input>

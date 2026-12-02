@@ -1,6 +1,5 @@
 
-// ezez change to pepits
 export const ServerAppConst = {
-    supportEmail: "support@foxtrace.ai",
-    adminEmail: "admin@foxtrace.ai"
+    supportEmail: "support-touring@pepits.app",
+    adminEmail: "admin-touring@pepits.app"
 }

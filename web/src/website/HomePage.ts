@@ -25,7 +25,7 @@ export default class HomePage extends BaseComponent {
                     <wa-button appearance="accent" variant="brand" @click=${this._onNewPerformer}>${msg("Performer Sign Up")}</wa-button>
                 </div>
                 <p class="hero-reassurance">
-                    ${msg("Free to use • No social algorithm")}
+                    ${msg("Free during Launch • No social algorithm")}
                 </p>
             </section>
         `;

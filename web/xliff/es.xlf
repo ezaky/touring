@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="es" source-language="en" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="s83df7297172d2e36">
+  <source>Your feedback has been sent. We appreciate your time!</source>
+  <target>Se ha enviado tu comentario. ¡Agradecemos tu tiempo!</target>
+</trans-unit>
+<trans-unit id="s43b856b3bd72f6c5">
+  <source>Your message has been sent. We will get back to you as soon as possible!</source>
+  <target>Se ha enviado tu mensaje. ¡Te responderemos lo antes posible!</target>
+</trans-unit>
+<trans-unit id="sec0a1c173e10764c">
+  <source>Contact Support</source>
+  <target>Contactar con soporte</target>
+</trans-unit>
+<trans-unit id="sdaefa54af2f4044a">
+  <source>Send Feedback</source>
+  <target>Enviar comentario</target>
+</trans-unit>
+<trans-unit id="sb64127e4e4f0b575">
+  <source>Log out</source>
+  <target>Cerrar sesión</target>
+</trans-unit>
+<trans-unit id="s830be74e240c220d">
+  <source>Please leave your message below.</source>
+  <target>Deja tu mensaje a continuación.</target>
+</trans-unit>
+<trans-unit id="sfcd0b6bdb96df2b7">
+  <source>Please leave your feedback below.</source>
+  <target>Deja tu comentario a continuación.</target>
+</trans-unit>
+<trans-unit id="s97464ad7eab6ae40">
+  <source>There is nothing to see here.</source>
+  <target>No hay nada que ver aquí.</target>
+</trans-unit>
+<trans-unit id="sf9b352ba706cb75b">
+  <source>Get an email when a tour is announced near you.</source>
+  <target>Recibe un correo cuando se anuncie una gira cerca de ti.</target>
+</trans-unit>
+<trans-unit id="sb0b033484c1d4edd">
+  <source>You're on the list! We'll email you at <x id="0" equiv-text="${this._subscription.fan_email}"/> as soon as 
+                        <x id="1" equiv-text="${this._performer.name}"/> is near <x id="2" equiv-text="${this._subscription.place.name}"/>.</source>
+  <target>¡Ya estás en la lista! Te enviaremos un correo a <x id="0" equiv-text="${this._subscription.fan_email}"/> en cuanto <x id="1" equiv-text="${this._performer.name}"/> esté cerca de <x id="2" equiv-text="${this._subscription.place.name}"/>.</target>
+</trans-unit>
+<trans-unit id="sd5eb00578e3e85b6">
+  <source>Your city or town</source>
+  <target>Tu ciudad o localidad</target>
+</trans-unit>
+<trans-unit id="sfc87f05dadc853fd">
+  <source>e.g. Paris, New York...</source>
+  <target>p. ej., París, Nueva York...</target>
+</trans-unit>
+<trans-unit id="s38887b94b3320533">
+  <source>Email address</source>
+  <target>Correo electrónico</target>
+</trans-unit>
+<trans-unit id="sb17c8762b5446a5a">
+  <source>Notify Me</source>
+  <target>Avísame</target>
+</trans-unit>
+<trans-unit id="scc6d18aebc3b64da">
+  <source>Emails are sent for tour dates within 30 km. Unsubscribe anytime.</source>
+  <target>Se envían correos para fechas de gira en un radio de 30 km. Cancela la suscripción cuando quieras.</target>
+</trans-unit>
+<trans-unit id="se646b60879e661b8">
+  <source>You're on the list! We'll email you as soon as <x id="0" equiv-text="${this._performer.name}"/> is near <x id="1" equiv-text="${place.name}"/>.</source>
+  <target>¡Ya estás en la lista! Te enviaremos un correo en cuanto <x id="0" equiv-text="${this._performer.name}"/> esté cerca de <x id="1" equiv-text="${place.name}"/>.</target>
+</trans-unit>
+<trans-unit id="s956b3f57f4b4e862">
+  <source>Type few characters to search</source>
+  <target>Escribe unos caracteres para buscar</target>
+</trans-unit>
+<trans-unit id="s7f7eaf1401b8e108">
+  <source>No matching cities</source>
+  <target>No hay ciudades coincidentes</target>
+</trans-unit>
+<trans-unit id="s8657118ceea38044">
+  <source>Type to search...</source>
+  <target>Escribe para buscar...</target>
+</trans-unit>
+<trans-unit id="sf4de3bfbfaca12e5">
+  <source>Copied</source>
+  <target>Copiado</target>
+</trans-unit>
+<trans-unit id="sb061ff5a347a296e">
+  <source>Profile</source>
+  <target>Perfil</target>
+</trans-unit>
+<trans-unit id="sdee318135ee42fa4">
+  <source>The image and bio are shown on your public sign-up page.</source>
+  <target>La imagen y la biografía se muestran en tu página pública de registro.</target>
+</trans-unit>
+<trans-unit id="s37de4c50b9199e39">
+  <source>Add Image</source>
+  <target>Añadir imagen</target>
+</trans-unit>
+<trans-unit id="s44fa1773e1e78784">
+  <source>Saved</source>
+  <target>Guardado</target>
+</trans-unit>
+<trans-unit id="s8134dc57d26f1a17">
+  <source>Are you sure you want to remove the profile image?</source>
+  <target>¿Seguro que quieres eliminar la imagen de perfil?</target>
+</trans-unit>
+<trans-unit id="s2468b69d10791c82">
+  <source>City</source>
+  <target>Ciudad</target>
+</trans-unit>
+<trans-unit id="s26079e01188de398">
+  <source>Stop Dates</source>
+  <target>Fechas de parada</target>
+</trans-unit>
+<trans-unit id="s4a3aadc981d8a6df">
+  <source>These dates are overlapping the stop in <x id="0" equiv-text="${tourStop.place.name}"/> (<x id="1" equiv-text="${DateUtil.formatDateRange(tourStop.start_date, tourStop.end_date)}"/>)</source>
+  <target>Estas fechas se solapan con la parada en <x id="0" equiv-text="${tourStop.place.name}"/> (<x id="1" equiv-text="${DateUtil.formatDateRange(tourStop.start_date, tourStop.end_date)}"/>)</target>
+</trans-unit>
+<trans-unit id="s7dd574ea9fdff792">
+  <source>Tour Dates</source>
+  <target>Fechas de gira</target>
+</trans-unit>
+<trans-unit id="s69f6abc2e7b3a978">
+  <source>Add Date</source>
+  <target>Añadir fecha</target>
+</trans-unit>
+<trans-unit id="s95af0d212631b8f5">
+  <source>No tour dates added yet — Click Add Date to let fans know where you are.</source>
+  <target>Aún no has añadido fechas de gira. Haz clic en Añadir fecha para avisar a tus fans de dónde estás.</target>
+</trans-unit>
+<trans-unit id="s738387cd2ddae817">
+  <source>Edit Date</source>
+  <target>Editar fecha</target>
+</trans-unit>
+<trans-unit id="s344bc5a2f15a2439">
+  <source>For touring performers</source>
+  <target>Para artistas de gira</target>
+</trans-unit>
+<trans-unit id="scb36fd3b6913d1c5">
+  <source>Tell fans when you’re coming to town.</source>
+  <target>Avísales a tus fans cuándo vas a su ciudad.</target>
+</trans-unit>
+<trans-unit id="s66a7fc16c669dec1">
+  <source>Post your tour cities and dates in seconds. Fans pick their town and get an email the moment you're nearby.</source>
+  <target>Publica las ciudades y fechas de tu gira en segundos. Los fans eligen su localidad y reciben un correo en cuanto estés cerca.</target>
+</trans-unit>
+<trans-unit id="s91035b25d090fd93">
+  <source>Performer Sign Up</source>
+  <target>Registro de artistas</target>
+</trans-unit>
+<trans-unit id="s86dd5f93c6591510">
+  <source>How It Works</source>
+  <target>Cómo funciona</target>
+</trans-unit>
+<trans-unit id="sbda2f59a325f5bf2">
+  <source>Add your stops</source>
+  <target>Añade tus paradas</target>
+</trans-unit>
+<trans-unit id="s5ca566150bf6fd0b">
+  <source>Add your stops — Enter the cities and date ranges you’re performing.</source>
+  <target>Añade tus paradas: introduce las ciudades y rangos de fechas en los que actúas.</target>
+</trans-unit>
+<trans-unit id="s2394acd082c92964">
+  <source>Share one link</source>
+  <target>Comparte un solo enlace</target>
+</trans-unit>
+<trans-unit id="sfefe4ac9a98e3f41">
+  <source>Put your tour link in your bio, newsletter, or stage banter.</source>
+  <target>Pon el enlace de tu gira en tu biografía, boletín o charlas sobre el escenario.</target>
+</trans-unit>
+<trans-unit id="s9fae2c59bb693729">
+  <source>Fans get notified</source>
+  <target>Los fans reciben avisos</target>
+</trans-unit>
+<trans-unit id="s124c5f502f646cea">
+  <source>Subscribers pick their town and receive an automatic email when you schedule a stop there.</source>
+  <target>Los suscriptores eligen su localidad y reciben un correo automático cuando programas una parada allí.</target>
+</trans-unit>
+<trans-unit id="s30c26ef5c375aab1">
+  <source>All rights reserved.</source>
+  <target>Todos los derechos reservados.</target>
+</trans-unit>
+<trans-unit id="s4ec543d75d7a490f">
+  <source>There is already a performer with this email. Use the login link if you already have an account.</source>
+  <target>Ya existe un artista con este correo electrónico. Usa el enlace de inicio de sesión si ya tienes una cuenta.</target>
+</trans-unit>
+<trans-unit id="s1561fb398a265a23">
+  <source>Your account has been created successfully. Welcome to Pepits Touring!</source>
+  <target>Tu cuenta se ha creado correctamente. ¡Te damos la bienvenida a Pepits Touring!</target>
+</trans-unit>
+<trans-unit id="s8ba6965a14728c0f">
+  <source>Must be at least <x id="0" equiv-text="${MinPasswordLength}"/> characters</source>
+  <target>Debe tener al menos <x id="0" equiv-text="${MinPasswordLength}"/> caracteres</target>
+</trans-unit>
+<trans-unit id="s7c8aa6cecf00404d">
+  <source>Password and Confirm Password should be the same</source>
+  <target>La contraseña y la confirmación de contraseña deben coincidir</target>
+</trans-unit>
+<trans-unit id="s15375b4727caa97a">
+  <source>Public Link: </source>
+  <target>Enlace público: </target>
+</trans-unit>
+<trans-unit id="sef49aec68fd1dc66">
+  <source>Name</source>
+  <target>Nombre</target>
+</trans-unit>
+<trans-unit id="sd1f44f1a8bc20e67">
+  <source>Email</source>
+  <target>Correo electrónico</target>
+</trans-unit>
+<trans-unit id="sf6e1665c7022a1f8">
+  <source>Password</source>
+  <target>Contraseña</target>
+</trans-unit>
+<trans-unit id="s9ccfc25b4c8a5811">
+  <source>At least <x id="0" equiv-text="${MinPasswordLength}"/> charactrers</source>
+  <target>Al menos <x id="0" equiv-text="${MinPasswordLength}"/> caracteres</target>
+</trans-unit>
+<trans-unit id="s3dab6bcbc22dc3e0">
+  <source>Confirm Password</source>
+  <target>Confirmar contraseña</target>
+</trans-unit>
+<trans-unit id="s321c03399a143242">
+  <source>Create Account</source>
+  <target>Crear cuenta</target>
+</trans-unit>
+<trans-unit id="s205b3e04ad286caa">
+  <source>Already have an account?</source>
+  <target>¿Ya tienes una cuenta?</target>
+</trans-unit>
+<trans-unit id="s96c1c7b05c367d26">
+  <source>You have been unsubscribed successfully.</source>
+  <target>Has cancelado la suscripción correctamente.</target>
+</trans-unit>
+<trans-unit id="scb04435672ac5410">
+  <source>Log in</source>
+  <target>Iniciar sesión</target>
+</trans-unit>
+<trans-unit id="s5e6b698a2ec87331">
+  <source>Sign up</source>
+  <target>Registrarse</target>
+</trans-unit>
+<trans-unit id="s064714bd7ab8aa28">
+  <source>Insert Link</source>
+  <target>Insertar enlace</target>
+</trans-unit>
+<trans-unit id="s991f19e76ac0df72">
+  <source>Free during Launch • No social algorithm</source>
+  <target>Gratis durante el lanzamiento • Sin algoritmo social</target>
+</trans-unit>
+<trans-unit id="s2e4bcab13bb1e7da">
+  <source>Free during launch. No credit card required.</source>
+  <target>Gratis durante el lanzamiento. No se requiere tarjeta de crédito.</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

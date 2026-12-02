@@ -1,7 +1,7 @@
 import {WhizPlugin, PluginConst, ControllerExtension, ControllersPointId, EntitiesDataHandlerExtension, 
       EntitiesDataHandlerPointId, DbPointId, UnhostedPagesPointId, MainPagePointId, 
       ServerInitializersPointId, LoginProvidersPointId, EntityTypeExtension,
-      EntityTypesPointId} from "./plugins/ServerPluginDefs";
+      EntityTypesPointId, RequestPathHandlerPointId} from "./plugins/ServerPluginDefs";
 
 const Plugin:WhizPlugin = {
     id: "whiz-server",
@@ -21,6 +21,10 @@ const Plugin:WhizPlugin = {
       },
       {
          id: ServerInitializersPointId,
+         target: PluginConst.serverPluginTarget
+      },
+      {
+         id: RequestPathHandlerPointId,
          target: PluginConst.serverPluginTarget
       },
       {

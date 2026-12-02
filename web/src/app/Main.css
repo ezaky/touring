@@ -57,6 +57,13 @@ gem-app {
 wa-toast {
     width: 35rem;
 }
+@media (max-width: 600px) {
+    wa-toast {
+        width: 100%;
+        max-width: 35rem;
+    }
+}
+
 wa-tooltip::part(body) {
   font-size: 0.85rem;
   user-select: text;
@@ -223,12 +230,13 @@ whiz-commands wa-dropdown-item:not(:hover) wa-icon {
 .gem-page .gem-section {
     max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 25px;
+    padding: 1.5rem;
     box-sizing: border-box;
-    margin-bottom: 30px;
+    margin-bottom: 2rem;
 }
+
 .gem-page .gem-section whiz-dialog {
-    min-width: 400px;
+    width: 100%;
     max-width: 450px;
     margin: 0 auto;
 }

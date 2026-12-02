@@ -24,7 +24,6 @@ export default class UnsubscribePage extends BaseComponent {
         })).execute(); 
     }
     render(data) {
-        // ezez
         renderLit(html`
             <h3>${msg("You have been unsubscribed successfully.")}</h3>
         `, this);

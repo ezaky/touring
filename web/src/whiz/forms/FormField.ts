@@ -5,6 +5,7 @@ import { html } from "lit-html";
 import '@web.awesome.me/webawesome-pro/dist/components/tooltip/tooltip.js';
 import RenderingUtil from "../renderers/RenderingUtil";
 import ObjectUtil from "shared/whiz/util/ObjectUtil";
+import { unsafeHTML } from "lit-html/directives/unsafe-html.js";
 
 export default abstract class FormField<T extends FormFieldProps = FormFieldProps> extends BaseComponent<T> {
     initProps(props: T): void {
@@ -51,17 +52,22 @@ export default abstract class FormField<T extends FormFieldProps = FormFieldProp
     }
     renderSlots() {
         let props = this.props;
-        if (!props.extraHint) {
-            return;
+        if (props.extraHint) {
+            let field = props.field;
+            let attributes = field.formField?.attributes || {};
+            return html`
+                <div slot="hint">
+                    ${attributes.hint || ""}
+                    ${RenderingUtil.renderTooltipLink(props.extraHint.label, props.extraHint.text, {placement: "top-start"})}
+                </div>
+            `;
+        } else if (props.hintHtml) {
+            return html`
+                <div slot="hint">
+                    <div class="hint-html">${unsafeHTML(props.hintHtml)}</div>
+                </div>
+            `;
         }
-        let field = props.field;
-        let attributes = field.formField?.attributes || {};
-        return html`
-            <div slot="hint">
-                ${attributes.hint || ""}
-                ${RenderingUtil.renderTooltipLink(props.extraHint.label, props.extraHint.text, {placement: "top-start"})}
-            </div>
-        `;
     }
     setError(error: string) {
         const inputElem = this.querySelector<any>(".whiz-wa-form-field");

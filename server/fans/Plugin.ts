@@ -11,13 +11,15 @@ const Plugin:WhizPlugin = {
             id: "touring.fanSubscription",
             tableName: "fan_subscriptions",
             controllerUrl: "/touring/fan-subscriptions",
+            isPublic: true,
             fields: [
                 {name: "id"},
                 {name: "fan_email"},
                 {name: "fan_lang"},
                 {name: "performer_id"},
                 {name: "place_id"},
-                {name: "notified"}
+                {name: "notified"},
+                {name: "active_status"}
             ],
             relationFields: [{
                 name: "place",
@@ -25,7 +27,8 @@ const Plugin:WhizPlugin = {
                 type: EntityRelationType.ManyToOne,
                 sourceIdField: "place_id",
                 targetIdField: "id"
-            }]
+            }],
+            isSoftDelete: true
         },
 
         <ControllerExtension> {

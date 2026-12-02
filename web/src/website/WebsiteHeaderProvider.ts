@@ -24,9 +24,11 @@ export default class WebsiteHeaderProvider {
                 handler: this._handleNewPerformerCommand
             }
         ];
+        /*
         if (SessionsManager.isDev()) {
             commands.push(AppUtil.getLangCommand());
         }
+        */
         return commands;
     }
     private _handleLoginCommand = () => {

@@ -11,6 +11,15 @@
 .main-page main {
     padding: var(--wa-space-l);
 }
+@media (max-width: 600px) {
+    .main-page main {
+        padding: var(--wa-space-m);
+    }
+    .main-page [slot="header"] {
+        padding-right: var(--wa-space-m);
+        padding-left: var(--wa-space-m);
+    }
+}
 .main-page .main-header {
     display: flex;
     width: 100%;

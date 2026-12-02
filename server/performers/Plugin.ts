@@ -57,6 +57,15 @@ const Plugin:WhizPlugin = {
         },
         <ControllerExtension> {
             pointId: ControllersPointId,
+            id: "touring.performers.preview_slug_controller",
+            url: "/touring/performers/preview-url",
+            module: () => import("./PreviewUrlController.js"), 
+            method: "Get",
+            dbConnection: true,
+            isPublic: true
+        },
+        <ControllerExtension> {
+            pointId: ControllersPointId,
             id: "touring.performers.performer_public",
             url: "/touring/performer-public",
             module: () => import("./PerformerPublicController.js"), 

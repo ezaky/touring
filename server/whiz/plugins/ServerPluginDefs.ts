@@ -73,4 +73,9 @@ export interface EntitiesDataHandlerExtension extends Extension {
 
 export const ServerInitializersPointId = "whiz.server.initializers";
 
+export const RequestPathHandlerPointId = "whiz.server.requestPathHandler";
+export interface RequestPathHandlerExtension extends Extension {
+    module: ModuleSpec
+}
+
 export * from "shared/whiz/plugins/PluginDefs";

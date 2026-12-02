@@ -1,5 +1,5 @@
 import { WhizPlugin, AppExtension, AppsPointId, PluginConst, PageExtension, MainPagePointId, EntityTypeExtension, EntityTypesPointId} from "shared/whiz/plugins/PluginDefs";
-import { DbPointId, LoginProviderExtension, LoginProvidersPointId, SqlDbExtension } from "../whiz/plugins/ServerPluginDefs.js";
+import { DbPointId, LoginProviderExtension, LoginProvidersPointId, SqlDbExtension, RequestPathHandlerPointId, RequestPathHandlerExtension } from "../whiz/plugins/ServerPluginDefs.js";
 import { AppConst, JobHandlerExtension } from "shared/app/AppDefs.js";
 
 const Plugin:WhizPlugin = {
@@ -32,10 +32,15 @@ const Plugin:WhizPlugin = {
             database: process.env.DATABASE_NAME, 
             host: process.env.DATABASE_HOST || undefined,
             port: process.env.DATABASE_PORT ? Number(process.env.DATABASE_PORT) : undefined,
+            socketPath: process.env.DATABASE_SOCKET_PATH || undefined,
             user: process.env.DATABASE_USER, 
             password: process.env.DATABASE_PASSWORD
           },
-          isDefault: true
+          isDefault: true,
+          softDelete: {
+            fieldName: "active_status",
+            deletedFieldValue: "Deleted"
+          }
         },
         <LoginProviderExtension> {
             pointId: LoginProvidersPointId,
@@ -47,6 +52,11 @@ const Plugin:WhizPlugin = {
             id: "gem.app.expired_states", // do not change this because it needs to match the jobs created in GCP
             module: () => import("./ExpiredStatesMonitor.js"),
             uri:"expired-states"
+        },
+        <RequestPathHandlerExtension> {
+            pointId: RequestPathHandlerPointId,
+            id: "touring.requestPathHandler",
+            module: () => import("./RequestPathHandler.js") 
         },
         <EntityTypeExtension> {
             pointId: EntityTypesPointId,

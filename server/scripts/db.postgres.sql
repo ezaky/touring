@@ -48,7 +48,8 @@ CREATE TABLE fan_subscriptions (
   place_id VARCHAR(255) NOT NULL REFERENCES geo_places(id),
   notified BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMP DEFAULT (NOW() AT TIME ZONE 'UTC'),
-
+  active_status VARCHAR(32) DEFAULT 'Active',
+  
   CONSTRAINT fan_subscriptions_unique_key UNIQUE (fan_email, performer_id, place_id)
 );
 

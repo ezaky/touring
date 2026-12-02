@@ -21,7 +21,7 @@ export default class CloudController {
     async handlePost(req: ExpressRequest, context: ControllerContext) {
         await this._createJobs();
 
-        await this._listJobs();
+        // await this._listJobs();
     }
 
     private async _createJobs() {

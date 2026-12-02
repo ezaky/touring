@@ -6,7 +6,7 @@ import express from "express";
 import http from "http";
 import pluginsLoader from "../plugins/PluginsLoader";
 import PluginsManager from "shared/whiz/plugins/PluginsManager";
-import {WhizPlugin, ControllerExtension, ControllersPointId, AppExtension, AppsPointId, ServerInitializersPointId} 
+import {WhizPlugin, ControllerExtension, ControllersPointId, AppExtension, AppsPointId, ServerInitializersPointId, RequestPathHandlerExtension, RequestPathHandlerPointId} 
    from "../plugins/ServerPluginDefs";
 import {EntityTypesPointId, EntityTypeExtension, PluginConst, InitializerExtension} from "shared/whiz/plugins/PluginDefs";
 import ControllersManager from "../controllers/ControllersManager";
@@ -34,6 +34,7 @@ export default class Server {
    private _app;
    private _httpServer;
    private _appExtension: AppExtension;
+   private _requestPathHandler;
 
    constructor() {
       this._app = express();
@@ -139,7 +140,8 @@ export default class Server {
                module: entityTypeExtension.controller || EntitiesControllerModuleSpec,
                entityTypeId: entityTypeExtension.id,
                url: url,
-               method: [PluginConst.getControllerMethod, PluginConst.putControllerMethod, PluginConst.postControllerMethod, PluginConst.deleteControllerMethod]
+               method: [PluginConst.getControllerMethod, PluginConst.putControllerMethod, PluginConst.postControllerMethod, PluginConst.deleteControllerMethod],
+               isPublic: entityTypeExtension.isPublic
             } as any // because it is missing pointId, id
          }
       });
@@ -182,8 +184,24 @@ export default class Server {
       }
       next();
    }
-   private _isSupportedPath(path: string) {
-      return false; // ezez
+   private async _isSupportedPath(path: string): Promise<boolean> {
+      // support only slugs for now
+      const slug = path.substring(1);
+      if (slug.indexOf("/") > 0) {
+         return false;
+      }
+      if (this._requestPathHandler === undefined) {
+         let extension = PluginsManager.getSingleExtension<RequestPathHandlerExtension>(RequestPathHandlerPointId);
+         if (extension) {
+            this._requestPathHandler = new (await ModuleLoader.load(extension.module));
+         } else {
+            this._requestPathHandler = null;
+         }
+      }
+      if (!this._requestPathHandler) {
+         return false;
+      }
+      return this._requestPathHandler.isSupportedPath(path);
    }
    private _listen() {
       let serverOptions = {};
