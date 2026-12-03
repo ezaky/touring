@@ -143,17 +143,9 @@
                         <x id="1" equiv-text="${this._performer.name}"/> is near <x id="2" equiv-text="${this._subscription.place.name}"/>.</source>
   <target>Vous êtes sur la liste ! Nous vous écrirons à <x id="0" equiv-text="${this._subscription.fan_email}"/> dès que <x id="1" equiv-text="${this._performer.name}"/> sera près de <x id="2" equiv-text="${this._subscription.place.name}"/>.</target>
 </trans-unit>
-<trans-unit id="sd5eb00578e3e85b6">
-  <source>Your city or town</source>
-  <target>Votre ville</target>
-</trans-unit>
 <trans-unit id="sfc87f05dadc853fd">
   <source>e.g. Paris, New York...</source>
   <target>ex. Paris, New York...</target>
-</trans-unit>
-<trans-unit id="s38887b94b3320533">
-  <source>Email address</source>
-  <target>Adresse e-mail</target>
 </trans-unit>
 <trans-unit id="sb17c8762b5446a5a">
   <source>Notify Me</source>
@@ -250,6 +242,22 @@
 <trans-unit id="s2e4bcab13bb1e7da">
   <source>Free during launch. No credit card required.</source>
   <target>Gratuit pendant le lancement. Aucune carte bancaire requise.</target>
+</trans-unit>
+<trans-unit id="s140ca79d9a0cac72">
+  <source>Upcoming Dates</source>
+  <target>Prochaines Dates</target>
+</trans-unit>
+<trans-unit id="sf528a3a544c514aa">
+  <source>Your email</source>
+  <target>Votre e-mail</target>
+</trans-unit>
+<trans-unit id="s58aac558ddaa15a3">
+  <source>Subscribe</source>
+  <target>Alertes</target>
+</trans-unit>
+<trans-unit id="s0487f33d9ddaabde">
+  <source>About</source>
+  <target>À propos</target>
 </trans-unit>
 </body>
 </file>

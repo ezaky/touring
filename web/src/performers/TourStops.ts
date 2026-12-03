@@ -12,7 +12,7 @@ import DateUtil from "../whiz/util/DateUtil";
 import { DialogProps } from "../whiz/components/DialogDefs";
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
 import "./TourStops.css";
-import { Operator } from "shared/whiz/entities/Operator";
+import PerformerUtil from "./PerformerUtil";
 
 const TourStopEntityType = "touring.tourStop";
 
@@ -23,21 +23,7 @@ export default class TourStops extends BaseComponent<TourStopsProps> {
     private _tourStops: Entity[];
     
     async loadData() {
-        const performerId = this.props.performerId;
-        const today = new Date();
-        const todayStr = `${today.getFullYear()}-${today.getMonth()+1}-${today.getDate()}`
-        const command = new QueryCommand({
-            querySpec: {
-                entityTypeId: TourStopEntityType,
-                criteria: {
-                    performer_id: performerId,
-                    end_date: {[Operator.GEq]: todayStr}
-                },
-                fields: ["id", "start_date", "end_date", "place.name", "place.country_code", "place.country_name", "place.usa_state"],
-                orderBy: [{field: "start_date"}]
-            }
-        });
-        this._tourStops = (await command.execute()).data;
+        this._tourStops = await PerformerUtil.queryTourStops(this.props.performerId);
     }
     render() {        
         renderLit(html`
@@ -67,7 +53,7 @@ export default class TourStops extends BaseComponent<TourStopsProps> {
         return html`
             <div class="tour-stop" data-id=${tourStop.id}>
                 <div class="tour-info">
-                    <div class="tour-city">${this._renderPlace(tourStop.place)}</div>
+                    <div class="tour-city">${PerformerUtil.renderPlace(tourStop.place)}</div>
                     <div class="tour-dates">${DateUtil.formatDateRange(tourStop.start_date, tourStop.end_date)}</div>
                 </div>
                 <div class="tour-actions">
@@ -80,16 +66,6 @@ export default class TourStops extends BaseComponent<TourStopsProps> {
                 </div>
             </div>
         `
-    }
-    private _renderPlace(place: Entity) {
-        let name = place.name;
-        if (place.usa_state) {
-            name += `, ${place.usa_state}`;
-        }
-        if (place.country_code.toLowerCase() !== GeoUtil.getBrowserCountryCode()?.toLowerCase()) {
-            name += ` - ${place.country_name}`;
-        }
-        return name;
     }
     private _handleAddStopCommand = async () => {
         return this._handleDialogCommand({

@@ -30,6 +30,7 @@ const Plugin:WhizPlugin = {
             id: "touring.tourStop",
             tableName: "tour_stops",
             controllerUrl: "/touring/tour-stops",
+            isPublic: true,
             fields: [
                 {name: "id"},
                 {name: "performer_id"},

@@ -64,6 +64,7 @@ const Plugin:WhizPlugin = {
             tableName: "geo_places",
             controllerUrl: "/touring/geo_places",
             dataHandler: () => import("./GeoPlacesDataHandler.js"),
+            isPublic: true,
             fields: [
                 {name: "id"},
                 {name: "name"},

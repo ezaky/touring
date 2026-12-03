@@ -4,9 +4,9 @@ import * as _ from "lodash-es";
 
 const PerformerEntityType = "touring.performer";
 
-export default class PerformerUtil {
+export default class ServerPerformerUtil {
     static async getUniqueSlug(name: string, context: ControllerContext): Promise<string> {
-        const slug = PerformerUtil.getSlugForName(name)
+        const slug = ServerPerformerUtil.getSlugForName(name)
         const {data} = await context.db.find({
             entityTypeId: PerformerEntityType,
             fields: ["slug"],

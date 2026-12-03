@@ -10,7 +10,7 @@ import StringUtil from "shared/whiz/util/StringUtil";
 import { GcpConfig } from "../gcp/GcpDefs";
 import { FileDescriptor } from "../cloud/CloudDefs";
 import sanitizeHtml from 'sanitize-html';
-import PerformerUtil from "./PerformerUtil";
+import ServerPerformerUtil from "./ServerPerformerUtil";
 
 const PerformerEntityType = "touring.performer";
 const GcpImageUrl = `https://storage.googleapis.com/${GcpConfig.bucketName}/{0}`;
@@ -33,7 +33,7 @@ export default class PerformersDataHandler extends EntitiesDataHandler {
     }
     async preCreate(query: PersistQuery) {
         const entity = query.getEntity();
-        entity["slug"] = await PerformerUtil.getUniqueSlug(entity.name, query.getContext());
+        entity["slug"] = await ServerPerformerUtil.getUniqueSlug(entity.name, query.getContext());
     }
     async preUpdate(query: PersistQuery) {
         const context: ControllerContext = query.getContext();

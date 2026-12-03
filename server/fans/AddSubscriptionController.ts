@@ -2,6 +2,9 @@
 import { Request as ExpressRequest } from "express";
 import { ControllerContext } from "../whiz/controllers/ControllerDefs";
 import * as _ from "lodash-es";
+import EnvUtil from "../whiz/util/EnvUtil";
+import EmailSender, { EmailSenderType } from "../app/EmailSender";
+import { ServerAppConst } from "../app/ServerAppDefs";
 
 const SubscriptionEntityType = "touring.fanSubscription";
 
@@ -14,15 +17,27 @@ export default class AddSubscriptionController {
         if (await this._checkAlreadyExists(params, context)) {
             return;
         }
+        const entity = {
+            performer_id: params.performerId,
+            fan_email: params.email,
+            place_id: params.placeId,
+            fan_lang: params.lang
+        }
         await context.db.create({
             entityTypeId: SubscriptionEntityType,
-            entity: {
-                performer_id: params.performerId,
-                fan_email: params.email,
-                place_id: params.placeId,
-                fan_lang: params.lang
-            }
+            entity
         }, context);
+        if (EnvUtil.isProduction()) {
+            new EmailSender().send({
+                resendOptions: {
+                    subject: "Fan Subscription",
+                    to: [ServerAppConst.adminEmail]
+                },
+                text: `The following subscription has been created:\n\n${JSON.stringify(entity)}`,
+                senderType: EmailSenderType.Admin,
+                isPlainText: true
+            });
+        }
     }
     private async _checkAlreadyExists(params, context: ControllerContext) {
         const entity = (await context.db.findOne({

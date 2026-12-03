@@ -67,10 +67,10 @@ fan-page .already-subscribed {
   border-radius: 8px;
   background-color: #D1E7DD;
 }
-fan-page .performer-bio-container wa-divider {
+fan-page wa-divider {
   --spacing: var(--wa-space-l);
 }
-fan-page .bio-heading {
+fan-page .fan-section-heading {
   margin: 0 0 var(--wa-space-s);
   font-size: var(--wa-font-size-s);
   font-weight: 600;
@@ -84,6 +84,21 @@ fan-page .performer-bio {
   color: var(--wa-color-text-normal);
   overflow-wrap: break-word;
 }
-.performer-bio p {
+fan-page .performer-bio p {
   margin: 0 0 0.75rem;
+}
+fan-page .tour-stop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: var(--wa-space-xxs) 0;
+}
+fan-page .tour-place {
+  color: #111827;
+}
+fan-page .tour-stop .tour-dates {
+  font-size: 0.9rem;
+  color: #6b7280;
+  white-space: nowrap;
 }

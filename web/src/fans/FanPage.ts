@@ -1,6 +1,7 @@
 import BaseComponent from "../whiz/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
 import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
+import { repeat } from 'lit/directives/repeat.js';
 import { msg, str } from '@lit/localize';
 import { Entity } from "shared/whiz/entities/QueryDefs";
 import "./FanPage.css";
@@ -13,6 +14,10 @@ import QueryCommand from "../whiz/entities/QueryCommand";
 import AppUtil from "../whiz/app/AppUtil";
 import GeoUtil from "../whiz/util/GeoUtil";
 import AppStateManager from "../whiz/app/AppStateManager";
+import AsyncUtil from "shared/whiz/util/AsyncUtil";
+import PerformerUtil from "../performers/PerformerUtil";
+import * as _ from "lodash-es";
+import DateUtil from "../whiz/util/DateUtil";
 
 const GeoPlaceEntityType = "touring.geoPlace";
 const SubscriptionEntityType = "touring.fanSubscription";
@@ -20,6 +25,7 @@ const FanEmailKey = "touring.fan_email";
 
 export default class FanPage extends BaseComponent {
     private _performer: Entity;
+    private _tourStops: Entity[];
     private _subscription: Entity;
 
     async loadData() {
@@ -32,10 +38,11 @@ export default class FanPage extends BaseComponent {
             params: {slug},
         });
         this._performer = await command.execute();
-
+        const promises: any = {};
+        promises.tourStops = PerformerUtil.queryTourStops(this._performer.id);
         const fanEmail = AppStateManager.getValue(FanEmailKey);
         if (fanEmail) {
-            this._subscription = (await new QueryCommand({
+            promises.subscription = new QueryCommand({
                 querySpec: {
                     entityTypeId: SubscriptionEntityType,
                     criteria: {
@@ -44,7 +51,12 @@ export default class FanPage extends BaseComponent {
                     },
                     fields: ["fan_email", "place.name"]
                 }
-            }).execute()).data[0];
+            }).execute();
+        }
+        const data = await AsyncUtil.all(promises);
+        this._tourStops = data.tourStops;
+        if (data.subscription) {
+            this._subscription = data.subscription.data[0]
         }
     }
     render() {
@@ -57,6 +69,7 @@ export default class FanPage extends BaseComponent {
         renderLit(html`
             <div class="fan-card">
                 ${this._renderHeader()}
+                ${this._renderTourStops()}
                 ${this._renderForm()}
                 ${this._renderBio()}
             </div>
@@ -79,6 +92,30 @@ export default class FanPage extends BaseComponent {
             </header>
         `;
     }
+    private _renderTourStops() {
+        if (_.isEmpty(this._tourStops)) {
+            return;
+        }
+        return html`
+            <h2 class="fan-section-heading">${msg("Upcoming Dates")}</h2>
+            <div class="tour-stops-list wa-stack wa-gap-xs">
+                ${repeat(
+                    this._tourStops,
+                    (entity: Entity) => entity.id,
+                    (entity, index) => this._renderTourStop(entity)
+                )}
+            </div>
+            <wa-divider></wa-divider>
+        `;
+    }
+    private _renderTourStop(tourStop: Entity) {
+        return html`
+            <div class="tour-stop">
+                <div class="tour-place">${tourStop.place.name}</div>
+                <div class="tour-dates">${DateUtil.formatDateRange(tourStop.start_date, tourStop.end_date)}</div>
+            </div>
+        `
+    }
     private _renderForm() {
         if (this._subscription) {
             return html`
@@ -91,7 +128,7 @@ export default class FanPage extends BaseComponent {
         const fields: EntityField[] = [
             {
                 name: "placeId",
-                label: msg("Your city or town"),
+                label: "",
                 formField: {
                     moduleKey: "performers/GeoPlaceFormField",
                     attributes: {
@@ -102,11 +139,12 @@ export default class FanPage extends BaseComponent {
             },
             {
                 name: "email",
-                label: msg("Email address"),
+                label: "",
                 formField: {
                     attributes: {
                         type: "email",
-                        autocomplete: "email"
+                        autocomplete: "email",
+                        placeholder: msg("Your email")
                     }
                 },
                 isRequired: true
@@ -123,6 +161,7 @@ export default class FanPage extends BaseComponent {
             }
         }
         return html`
+            <h2 class="fan-section-heading">${msg("Subscribe")}</h2>
             <whiz-dialog .props=${dialogProps}></whiz-dialog>
             <p class="form-footnote">
                 ${msg("Emails are sent for tour dates within 30 km. Unsubscribe anytime.")}
@@ -136,7 +175,7 @@ export default class FanPage extends BaseComponent {
         return html`
             <div class="performer-bio-container">
                 <wa-divider></wa-divider>
-                <h2 id="bio-heading" class="bio-heading">About</h2>
+                <h2 class="fan-section-heading">${msg("About")}</h2>
                 <div class="performer-bio">${unsafeHTML(this._performer.bio)}</div>
             </div>
         `;
