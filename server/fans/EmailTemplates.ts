@@ -38,22 +38,6 @@ const EmailTemplates = {
             Vous avez reçu cet e-mail car vous êtes abonné(e) aux alertes de proximité pour {{performerName}}.<br>
             <a href="{{unsubscribeUrl}}" style="color: ${UnsubscribeColor};">Se désabonner</a>
           </p></body>`
-      },
-    "es": {
-          subject: "Nuevas fechas de gira en tu zona",
-          content: `${HeadHtml}
-          <body><p>Hola,</p>
-          <p>Se han añadido nuevas fechas de gira en la zona de {{fanPlace}}.</p>
-          <ul>
-            <li><strong>Quién:</strong> {{performerName}}</li>
-            <li><strong>Dónde:</strong> {{tourPlace}}</li>
-            <li><strong>Cuándo:</strong> {{dateRange}}</li>
-          </ul>
-          <p>Ver la página de {{performerName}}: <a href="{{performerPageUrl}}">{{performerPageUrl}}</a></p>
-          <p class="unsubscribe-section">
-            Recibiste este correo electrónico porque te suscribiste a las alertas de ubicación de {{performerName}}.<br>
-            <a href="{{unsubscribeUrl}}" style="color: ${UnsubscribeColor};">Cancelar suscripción</a>
-          </p></body>`
       }
 }
 export default EmailTemplates;

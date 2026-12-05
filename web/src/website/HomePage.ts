@@ -19,7 +19,7 @@ export default class HomePage extends BaseComponent {
                 <span class="hero-badge">${msg("For touring performers")}</span>
                 <h1 class="hero-headline">${msg("Tell fans when you’re coming to town.")}</h1>
                 <p class="hero-subheadline">
-                    ${msg("Post your tour cities and dates in seconds. Fans pick their town and get an email the moment you're nearby.")}
+                    ${msg("Set up a simple page with your photo, bio, and tour dates. Share your link anywhere and email your fans automatically when you’re nearby.")}
                 </p>
                 <div class="hero-cta-group">
                     <wa-button appearance="accent" variant="brand" @click=${this._onNewPerformer}>${msg("Performer Sign Up")}</wa-button>
@@ -40,20 +40,20 @@ export default class HomePage extends BaseComponent {
                 <div class="steps-grid">
                     <article class="step-card">
                         <div class="step-number">1</div>
-                        <h3 class="step-title">${msg("Add your stops")}</h3>
-                        <p class="step-description">${msg("Add your stops — Enter the cities and date ranges you’re performing.")}</p>
+                        <h3 class="step-title">${msg("Get your page link")}</h3>
+                        <p class="step-description">${msg("Add a photo and short bio and get a shareable link like touring.pepits.app/yourname.")}</p>
                     </article>
 
                     <article class="step-card">
                         <div class="step-number">2</div>
-                        <h3 class="step-title">${msg("Share one link")}</h3>
-                        <p class="step-description">${msg("Put your tour link in your bio, newsletter, or stage banter.")}</p>
+                        <h3 class="step-title">${msg("Add your stops")}</h3>
+                        <p class="step-description">${msg("Enter the cities and date ranges you’re performing.")}</p>
                     </article>
 
                     <article class="step-card">
                         <div class="step-number">3</div>
                         <h3 class="step-title">${msg("Fans get notified")}</h3>
-                        <p class="step-description">${msg("Subscribers pick their town and receive an automatic email when you schedule a stop there.")}</p>
+                        <p class="step-description">${msg("Fans enter their town and email once, then get an automatic email when you add a stop nearby.")}</p>
                     </article>
                 </div>
             </section>

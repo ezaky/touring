@@ -26,6 +26,7 @@ tour-stops .tour-stop:last-child {
 }
 tour-stops .tour-info {
   min-width: 0; /* Allows long city names to wrap cleanly without pushing buttons off-screen */
+  cursor: pointer;
 }
 tour-stops .tour-city {
   font-weight: 600;

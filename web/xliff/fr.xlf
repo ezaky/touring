@@ -16,11 +16,7 @@
 </trans-unit>
 <trans-unit id="scb36fd3b6913d1c5">
   <source>Tell fans when you’re coming to town.</source>
-  <target>Prévenez votre public quand vous passez en ville.</target>
-</trans-unit>
-<trans-unit id="s66a7fc16c669dec1">
-  <source>Post your tour cities and dates in seconds. Fans pick their town and get an email the moment you're nearby.</source>
-  <target>Publiez vos villes et dates de tournée en quelques secondes. Votre public choisit sa ville et reçoit un e-mail dès que vous passez dans le coin.</target>
+  <target>Prévenez vos fans quand vous passez en ville.</target>
 </trans-unit>
 <trans-unit id="s91035b25d090fd93">
   <source>Performer Sign Up</source>
@@ -34,25 +30,9 @@
   <source>Add your stops</source>
   <target>Ajoutez vos étapes</target>
 </trans-unit>
-<trans-unit id="s5ca566150bf6fd0b">
-  <source>Add your stops — Enter the cities and date ranges you’re performing.</source>
-  <target>Ajoutez vos étapes — Indiquez les villes et les dates de vos représentations.</target>
-</trans-unit>
-<trans-unit id="s2394acd082c92964">
-  <source>Share one link</source>
-  <target>Partagez un seul lien</target>
-</trans-unit>
-<trans-unit id="sfefe4ac9a98e3f41">
-  <source>Put your tour link in your bio, newsletter, or stage banter.</source>
-  <target>Glissez le lien de votre tournée dans votre bio, votre newsletter ou entre deux vannes sur scène.</target>
-</trans-unit>
 <trans-unit id="s9fae2c59bb693729">
   <source>Fans get notified</source>
-  <target>Le public est alerté</target>
-</trans-unit>
-<trans-unit id="s124c5f502f646cea">
-  <source>Subscribers pick their town and receive an automatic email when you schedule a stop there.</source>
-  <target>Les abonnés choisissent leur ville et reçoivent un e-mail automatique dès que vous y programmez une date.</target>
+  <target>Les fans sont alertés</target>
 </trans-unit>
 <trans-unit id="s30c26ef5c375aab1">
   <source>All rights reserved.</source>
@@ -143,10 +123,6 @@
                         <x id="1" equiv-text="${this._performer.name}"/> is near <x id="2" equiv-text="${this._subscription.place.name}"/>.</source>
   <target>Vous êtes sur la liste ! Nous vous écrirons à <x id="0" equiv-text="${this._subscription.fan_email}"/> dès que <x id="1" equiv-text="${this._performer.name}"/> sera près de <x id="2" equiv-text="${this._subscription.place.name}"/>.</target>
 </trans-unit>
-<trans-unit id="sfc87f05dadc853fd">
-  <source>e.g. Paris, New York...</source>
-  <target>ex. Paris, New York...</target>
-</trans-unit>
 <trans-unit id="sb17c8762b5446a5a">
   <source>Notify Me</source>
   <target>Me prévenir</target>
@@ -213,7 +189,7 @@
 </trans-unit>
 <trans-unit id="s69f6abc2e7b3a978">
   <source>Add Date</source>
-  <target>Ajouter une date</target>
+  <target>Ajouter</target>
 </trans-unit>
 <trans-unit id="s95af0d212631b8f5">
   <source>No tour dates added yet — Click Add Date to let fans know where you are.</source>
@@ -258,6 +234,34 @@
 <trans-unit id="s0487f33d9ddaabde">
   <source>About</source>
   <target>À propos</target>
+</trans-unit>
+<trans-unit id="s257b30e0fc7323cc">
+  <source>e.g. Paris, London...</source>
+  <target>ex. Paris, London...</target>
+</trans-unit>
+<trans-unit id="s32f3b8bfe6481582">
+  <source>Enter the cities and date ranges you’re performing.</source>
+  <target>Indiquez les villes et les dates de vos représentations.</target>
+</trans-unit>
+<trans-unit id="sa1de279ab58b0087">
+  <source>Select start and end dates (click twice for a single date).</source>
+  <target>Sélectionnez les dates de début et de fin (cliquez deux fois pour une date unique).</target>
+</trans-unit>
+<trans-unit id="se8bf7adebe262e83">
+  <source>Get your page link</source>
+  <target>Obtenez votre page</target>
+</trans-unit>
+<trans-unit id="s4f82febd4da1e8a9">
+  <source>Add a photo and short bio and get a shareable link like touring.pepits.app/yourname.</source>
+  <target>Ajoutez une photo et une courte bio pour obtenir un lien partageable comme touring.pepits.app/votrenom.</target>
+</trans-unit>
+<trans-unit id="se653d573faa15fea">
+  <source>Fans enter their town and email once, then get an automatic email when you add a stop nearby.</source>
+  <target>Vos fans indiquent leur ville et leur e-mail, puis reçoivent un e-mail automatique dès que vous ajoutez une date à proximité.</target>
+</trans-unit>
+<trans-unit id="s83da5339ce262e83">
+  <source>Set up a simple page with your photo, bio, and tour dates. Share your link anywhere and email your fans automatically when you’re nearby.</source>
+  <target>Créez une page simple avec votre photo, votre bio et vos dates de tournée. Partagez votre lien partout et vos fans sont prévenus dès que vous passez à proximité.</target>
 </trans-unit>
 </body>
 </file>

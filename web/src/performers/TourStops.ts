@@ -30,7 +30,7 @@ export default class TourStops extends BaseComponent<TourStopsProps> {
             <section class="gem-section tour-dates-section">
                 <div class="section-header">
                     <h2 class="section-title">${msg("Tour Dates")}</h2>
-                    <wa-button appearance="plain" variant="brand" @click=${this._handleAddStopCommand}>
+                    <wa-button appearance="plain" variant="brand" @click=${this._handleAddStopCommand} class="min-padding">
                         <wa-icon name="plus" variant="light"></wa-icon> ${msg("Add Date")}
                     </wa-button>
                 </div>
@@ -52,7 +52,7 @@ export default class TourStops extends BaseComponent<TourStopsProps> {
     private _renderTourStop(tourStop: Entity) {
         return html`
             <div class="tour-stop" data-id=${tourStop.id}>
-                <div class="tour-info">
+                <div class="tour-info" @click=${this._handleEditStopCommand}>
                     <div class="tour-city">${PerformerUtil.renderPlace(tourStop.place)}</div>
                     <div class="tour-dates">${DateUtil.formatDateRange(tourStop.start_date, tourStop.end_date)}</div>
                 </div>

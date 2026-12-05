@@ -132,7 +132,7 @@ export default class FanPage extends BaseComponent {
                 formField: {
                     moduleKey: "performers/GeoPlaceFormField",
                     attributes: {
-                        placeholder: msg("e.g. Paris, New York...")
+                        placeholder: msg("e.g. Paris, London...")
                     }
                 },
                 isRequired: true

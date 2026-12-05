@@ -29,7 +29,10 @@ export default class TourStopForm extends EntityForm<TourStopFormProps> {
                 label: msg("Stop Dates"),
                 formField: {
                     moduleKey: "whiz/forms/DateRangeFormField",
-                    attributes: {"disable-past": true}
+                    attributes: {
+                        "disable-past": true,
+                        "hint": msg("Select start and end dates (click twice for a single date).")
+                    }
                 },
                 isRequired: true
             }

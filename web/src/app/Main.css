@@ -80,6 +80,9 @@ ul.gem-ul-compact,
 ol.gem-ol-compact {
     margin-bottom: 5px;
 }
+wa-button.min-padding::part(base) {
+    padding: 2px;
+}
 wa-button.btn-s::part(base) {
     font-size: 0.85rem;
 }

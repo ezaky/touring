@@ -187,7 +187,7 @@ export default class Server {
    private async _isSupportedPath(path: string): Promise<boolean> {
       // support only slugs for now
       const slug = path.substring(1);
-      if (slug.indexOf("/") > 0) {
+      if (!slug || /.+[\/.]/.test(slug)) { // avoid db lookups for paths with / or . (a lot of hack requests are made for .env)
          return false;
       }
       if (this._requestPathHandler === undefined) {
