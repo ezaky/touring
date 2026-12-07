@@ -74,7 +74,7 @@ export default class AppHeaderProvider {
     private _handleUserMessage(params, commandSpec: CommandSpec) {
         const onSubmit = async (spec: DialogSubmitSpec) => {
             return new HttpCommand({
-                url: "/gem/tenants/send-customer-message",
+                url: "/pepits/tenants/send-customer-message",
                 method: HttpCommand.Post,
                 params: {
                     message: spec.values.message,
@@ -92,7 +92,7 @@ export default class AppHeaderProvider {
                         name: "",
                         formField: {
                             render: () => html`
-                                <div class="gem-secondary-text" style="margin-bottom: var(--wa-space-xs)">${params.introText}</div>`
+                                <div class="pepits-secondary-text" style="margin-bottom: var(--wa-space-xs)">${params.introText}</div>`
                         }
                     },
                     {

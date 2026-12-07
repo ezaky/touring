@@ -42,7 +42,6 @@ export default class LoginPage extends BaseComponent {
                 onSubmit: this._handleSubmit
             }
         }
-        // <wa-icon name="gem" variant="light" class="logo-icon"></wa-icon>
         renderLit(html`
             <wa-icon name="gem" variant="light" class="logo-icon"></wa-icon>
             <div class="login-title">${LoginTitle}</div>

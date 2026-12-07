@@ -49,9 +49,9 @@ const Plugin:WhizPlugin = {
         },
         <JobHandlerExtension> {
             pointId: AppConst.jobHandlersPointId,
-            id: "gem.app.expired_states", // do not change this because it needs to match the jobs created in GCP
+            id: "touring.expired_states", // do not change this because it needs to match the jobs created in GCP
             module: () => import("./ExpiredStatesMonitor.js"),
-            uri:"expired-states"
+            uri:"touring-expired-states"
         },
         <RequestPathHandlerExtension> {
             pointId: RequestPathHandlerPointId,

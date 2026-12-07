@@ -21,7 +21,7 @@ const DevNameSuffix = "-dev";
 
 export interface ScheduleTaskParams {
     cloudTasksQueueName: string,
-    // the gem.jobHandlers extension id
+    // the pepits.jobHandlers extension id
     handlerId: string;
     seconds: number;
     // params passed to JobHandler.execute 
@@ -29,7 +29,7 @@ export interface ScheduleTaskParams {
 }
 export interface CreateJobParams {
     jobName: string,
-    // the gem.jobHandlers extension id
+    // the pepits.jobHandlers extension id
     handlerId: string;
     cronExpression: string,
     timeZone?: string,
@@ -50,7 +50,7 @@ class JobsManager {
         for (let extension of PluginsManager.getExtensions<JobHandlerExtension>(AppConst.jobHandlersPointId)) {
             ControllersManager.addController({
                 pointId: ControllersPointId,
-                id: `gem.jobsScheduler`,
+                id: `pepits.jobsScheduler`,
                 module:  {func: this._handleRequest},
                 url: `${SchedulerUri}/${extension.uri}`,
                 method: "Post",
@@ -113,7 +113,7 @@ class JobsManager {
                     body: Buffer.from(JSON.stringify(cloudJobParams)).toString('base64'),
                 }
             }});
-            logger.info(`Credted job: ${params.jobName}`);
+            logger.info(`Created job: ${params.jobName}`);
         } catch (error) {
             // 6 = ALREADY_EXISTS in GCP gRPC error codes
             if (error.code === 6) { 

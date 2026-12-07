@@ -7,7 +7,7 @@ import SessionsManager from "../whiz/sessions/SessionsManager";
 import CustomerMessageReason from "shared/tenants/CustomerMessageReason";
 
 const SupportSubject = "Support Request";
-const CustomerMessageEntityType = "gem.customerMessage";
+const CustomerMessageEntityType = "pepits.customerMessage";
 
 export default class CustomerMessageSenderController {
     async handlePost(req: ExpressRequest, context: ControllerContext) {

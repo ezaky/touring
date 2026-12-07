@@ -6,7 +6,7 @@ import Router from "../whiz/app/Router";
 
 export default class HomePage extends BaseComponent {
     render() {
-        this.classList.add("gem-page");
+        this.classList.add("pepits-page");
         renderLit(html`
             ${this._renderHero()}
             ${this._renderOverview()}
@@ -15,7 +15,7 @@ export default class HomePage extends BaseComponent {
     }
     private _renderHero() {
         return html`
-            <section class="gem-section hero-section">
+            <section class="pepits-section hero-section">
                 <span class="hero-badge">${msg("For touring performers")}</span>
                 <h1 class="hero-headline">${msg("Tell fans when you’re coming to town.")}</h1>
                 <p class="hero-subheadline">
@@ -32,7 +32,7 @@ export default class HomePage extends BaseComponent {
     }
     private _renderOverview() {
         return html`
-            <section class="gem-section how-it-works-section">
+            <section class="pepits-section how-it-works-section">
                 <div class="section-header">
                     <h2 class="section-title">${msg("How It Works")}</h2>
                 </div>

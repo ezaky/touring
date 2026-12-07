@@ -37,7 +37,7 @@ export default class PerformerProfile extends BaseComponent<PerformerProfileProp
     render() {  
         const imageUrl = this._performer["$image_url"]
         renderLit(html`
-            <section class="gem-section">
+            <section class="pepits-section">
                 <div class="section-header">
                     <h2 class="section-title">${msg("Profile")}</h2>
                     <div class="section-subtitle">${msg("The image and bio are shown on your public sign-up page.")}</div>

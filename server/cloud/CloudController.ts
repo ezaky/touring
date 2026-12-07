@@ -9,6 +9,12 @@ const DevNameSuffix = "-dev";
 
 const JobsParams: CreateJobParams[] = [
     {
+        jobName: "touring-expired-states",
+        handlerId: "touring.expired_states",
+        cronExpression: "0 * * * *", // every hour
+        handlerParams: {}
+    },
+    {
         jobName: "touring-notifications",
         handlerId: "touring.fans.notifier",
          // mid-day to minimize range checks errors on servers running on UTC

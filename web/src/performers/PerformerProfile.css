@@ -1,7 +1,7 @@
-performer-profile .gem-section {
+performer-profile .pepits-section {
     background-color: white;
-    border: 1px solid var(--gem-sand-border);
-    box-shadow: var(--gem-warm-shadow);
+    border: 1px solid var(--pepits-sand-border);
+    box-shadow: var(--pepits-warm-shadow);
 }
 performer-profile .profile-content {
   display: flex;
@@ -49,7 +49,7 @@ performer-profile .image-container .profile-image-actions {
 }
 performer-profile .profile-content .image-container,
 performer-profile .profile-content .bio-text-container {
-  border: 1px dashed var(--gem-darker-sand-border);
+  border: 1px dashed var(--pepits-darker-sand-border);
   border-radius: 4px;
 }
 performer-profile .profile-content .image-container wa-button.add-image-btn {

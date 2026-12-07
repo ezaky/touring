@@ -60,7 +60,7 @@ export default class FanPage extends BaseComponent {
         }
     }
     render() {
-        this.classList.add("gem-page");
+        this.classList.add("pepits-page");
         const performer = this._performer;
         if (!performer) {
             renderLit(html`<h3>${msg("There is nothing to see here.")}</h3>`, this);

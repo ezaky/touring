@@ -8,10 +8,10 @@ import CloudController from "../cloud/CloudController";
 
 export default class TestController {
     async handlePost(req: ExpressRequest, context: ControllerContext) {
-        // await new CloudController().handlePost(req, context);
+        await new CloudController().handlePost(req, context);
         
         // await new FansNotifier().run({});
         
-        await new GeoImporter().import(context);
+        // await new GeoImporter().import(context);
     }
 }

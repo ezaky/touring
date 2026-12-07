@@ -24,7 +24,7 @@ const EmptyPublicUrl = "-";
 
 export default class NewPerformerPage extends BaseComponent {
     render() {
-        this.classList.add("gem-page");
+        this.classList.add("pepits-page");
         let fields: EntityField[] = [
             {
                 name: "name",
@@ -79,13 +79,13 @@ export default class NewPerformerPage extends BaseComponent {
             }
         }
         renderLit(html`
-            <main class="gem-section">
+            <main class="pepits-section">
                 <header class="page-header">
                     <h1 class="page-title">${title}</h1>
                     <p class="page-subtitle">${subTitle}</p>
                 </header>
                 <whiz-dialog .props=${dialogProps}></whiz-dialog>
-                <p class="gem-muted-text" style="text-align: center; padding-top: var(--wa-space-l)">
+                <p class="pepits-muted-text" style="text-align: center; padding-top: var(--wa-space-l)">
                     ${msg("Already have an account?")} <a href="#" @click=${this._onLoginClick}>${msg("Log in")}</a>
                 </p>
             </main>

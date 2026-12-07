@@ -3,7 +3,7 @@ import { Extension, ModuleSpec } from "../whiz/plugins/PluginDefs"
 export const AppConst = {
     devWebUrl: "http://localhost:8080",
     productionUrl: "https://www.touring.pepits.app",
-    jobHandlersPointId: "gem.jobHandlers"
+    jobHandlersPointId: "pepits.jobHandlers"
 }
 export interface JobHandlerExtension extends Extension {
     // the class implementing JobHandler

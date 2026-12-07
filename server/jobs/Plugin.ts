@@ -3,7 +3,7 @@ import { AppConst } from "shared/app/AppDefs";
 import { ServerInitializersPointId } from "../whiz/plugins/ServerPluginDefs.js";
 
 const Plugin:WhizPlugin = {
-    id: "gem.jobs",
+    id: "pepits.jobs",
 
     extensionPoints: [
       {
@@ -15,7 +15,7 @@ const Plugin:WhizPlugin = {
     extensions: [
         <InitializerExtension> {
             pointId: ServerInitializersPointId,
-            id: "gem.jobsManager",
+            id: "pepits.jobsManager",
             module: () => import("./JobsManager.js") 
         }
     ]

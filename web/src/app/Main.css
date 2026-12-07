@@ -1,6 +1,6 @@
 :root {
-    --gem-hover-background: #E6DFD3;
-    --gem-white-hover-background: #F9F7F2;
+    --pepits-hover-background: #E6DFD3;
+    --pepits-white-hover-background: #F9F7F2;
 
     /* Subtle/Quiet States (Lighter tints for backgrounds/ghost buttons) */
     --wa-color-brand-90: #EED0C5; /* F7E7E1; */
@@ -27,20 +27,20 @@
 
     --wa-form-control-background-color: #FFFFFF;
 
-    --wa-color-fill-quiet: var(--gem-hover-background);
-    --wa-color-neutral-fill-quiet: var(--gem-hover-background);
+    --wa-color-fill-quiet: var(--pepits-hover-background);
+    --wa-color-neutral-fill-quiet: var(--pepits-hover-background);
     
     --wa-tooltip-background-color: #786856; /* #867460;*/
     --wa-tooltip-content-color: white;
 
-    --gem-brand-color: var(--wa-color-brand-50);
-    --gem-sand-border: #EAE6D8; /* Slightly darker than body background */
-    --gem-darker-sand-border: #E6DFD3;
-    --gem-dark-sand-border: var(--wa-color-brand-90);
-    --gem-warm-shadow: 0 4px 12px rgba(84, 73, 55, 0.06);
+    --pepits-brand-color: var(--wa-color-brand-50);
+    --pepits-sand-border: #EAE6D8; /* Slightly darker than body background */
+    --pepits-darker-sand-border: #E6DFD3;
+    --pepits-dark-sand-border: var(--wa-color-brand-90);
+    --pepits-warm-shadow: 0 4px 12px rgba(84, 73, 55, 0.06);
 
-    --gem-focus-extra: 5px;
-    --gem-darker-text: #333537;
+    --pepits-focus-extra: 5px;
+    --pepits-darker-text: #333537;
 
 }
 /* added because it was the only way I found to prevent a few-pixels-off vertical scrollbar */
@@ -49,7 +49,7 @@ body {
     overflow: hidden;
 }
 */
-gem-app {
+pepits-app {
     /* for the progress spinner to show properly */
     display: block;
     min-height: 50px;
@@ -76,8 +76,8 @@ wa-tooltip.large::part(body) {
 wa-details::part(header) {
     padding: 0;
 }
-ul.gem-ul-compact,
-ol.gem-ol-compact {
+ul.pepits-ul-compact,
+ol.pepits-ol-compact {
     margin-bottom: 5px;
 }
 wa-button.min-padding::part(base) {
@@ -110,39 +110,39 @@ wa-select wa-icon.label-icon {
     width: 15px;
     margin-right: 2px;
 }
-.gem-medium-page {
+.pepits-medium-page {
     display: block;
     max-width: 800px;
     margin: 0 auto;
 }
-.gem-muted-text {
+.pepits-muted-text {
     font-weight: 300;
     font-size: 0.9em;
 }
-.gem-loud-text {
+.pepits-loud-text {
     font-weight: 600;
     color: #333;
 }
-.gem-secondary-text {
+.pepits-secondary-text {
     font-size: 0.9em;
 }
-.gem-truncated-text {
+.pepits-truncated-text {
     overflow: hidden;
     white-space: nowrap;
 }
-.gem-tooltip-link {
+.pepits-tooltip-link {
     text-decoration: underline dotted;
     text-underline-offset: 4px; 
     text-decoration-color: #888; 
     cursor: pointer;
 }
-.gem-info-icon {
+.pepits-info-icon {
     color: #00A896;
 }
-.gem-warning-icon {
+.pepits-warning-icon {
     color: #E69F00;
 }
-.gem-larger-icon {
+.pepits-larger-icon {
     font-size: 1.2em;
 }
 
@@ -182,12 +182,12 @@ whiz-dialog  {
 whiz-dialog .dialog-content {
     overflow-y: auto;
     /* padding otherwise the focus border is clipped */
-    padding: var(--gem-focus-extra);
+    padding: var(--pepits-focus-extra);
 }
 whiz-dialog .hide-form-field-label::part(form-control-label) {
     display: block; /* so the height takes effect */
     visibility: hidden;
-    height: var(--gem-focus-extra);
+    height: var(--pepits-focus-extra);
 }
 whiz-dialog .whiz-wa-form-field {
     margin-bottom: 0;
@@ -215,7 +215,7 @@ whiz-commands wa-dropdown-item:not(:hover) wa-icon {
     color: var(--wa-color-neutral);
 }
 
-.gem-page {
+.pepits-page {
     --color-primary: var(--wa-color-brand-50);
     --color-text-main: #1C1917;
     --color-text-muted: #57534E;
@@ -230,7 +230,7 @@ whiz-commands wa-dropdown-item:not(:hover) wa-icon {
 
     display: block;
 }
-.gem-page .gem-section {
+.pepits-page .pepits-section {
     max-width: var(--container-max-width);
     margin: 0 auto;
     padding: 1.5rem;
@@ -238,41 +238,41 @@ whiz-commands wa-dropdown-item:not(:hover) wa-icon {
     margin-bottom: 2rem;
 }
 
-.gem-page .gem-section whiz-dialog {
+.pepits-page .pepits-section whiz-dialog {
     width: 100%;
     max-width: 450px;
     margin: 0 auto;
 }
-.gem-page .page-header {
+.pepits-page .page-header {
   text-align: center;
 }
-.gem-page .page-header {
+.pepits-page .page-header {
   margin-bottom: 1.5rem;
 }
-.gem-page .section-header {
+.pepits-page .section-header {
   margin-bottom: 1rem;
 }
-.gem-page .page-title,
-.gem-page .section-title {
+.pepits-page .page-title,
+.pepits-page .section-title {
   color: var(--color-text-main);
   letter-spacing: -0.01em;
   margin: 0; /* for <h> tags */
 }
-.gem-page .page-title {
+.pepits-page .page-title {
   font-weight: 700;
   font-size: 2rem;
 }
-.gem-page .section-title {
+.pepits-page .section-title {
   font-weight: 600;
   font-size: 1.3rem;
 }
-.gem-page .page-subtitle,
-.gem-page .section-subtitle {
+.pepits-page .page-subtitle,
+.pepits-page .section-subtitle {
   font-size: 1.1rem;
   color: var(--color-text-muted);
   margin-bottom: 1.5rem;
 }
-.gem-page .page-title + .page-subtitle,
-.gem-page .section-title + .section-subtitle {
+.pepits-page .page-title + .page-subtitle,
+.pepits-page .section-title + .section-subtitle {
     padding-top: var(--wa-space-xs);
 }

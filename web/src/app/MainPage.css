@@ -62,7 +62,7 @@
 }
 .main-page .main-header  wa-divider {
     margin: 0 5px 0 12px;
-    --color: var(--gem-darker-sand-border);
+    --color: var(--pepits-darker-sand-border);
 }
 .main-page .main-header wa-dropdown wa-button::part(base) {
     height: 32px;

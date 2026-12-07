@@ -34,7 +34,7 @@ export default class PerformerPage extends BaseComponent {
         if (!this._performer) {
             return;
         }
-        this.classList.add("gem-page");
+        this.classList.add("pepits-page");
         renderLit(html`
             ${this._renderHeader()}
             <tour-stops .props=${{performerId: this._performer.id}}></tour-stops>

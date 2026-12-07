@@ -27,7 +27,7 @@ export default class TourStops extends BaseComponent<TourStopsProps> {
     }
     render() {        
         renderLit(html`
-            <section class="gem-section tour-dates-section">
+            <section class="pepits-section tour-dates-section">
                 <div class="section-header">
                     <h2 class="section-title">${msg("Tour Dates")}</h2>
                     <wa-button appearance="plain" variant="brand" @click=${this._handleAddStopCommand} class="min-padding">

@@ -5,7 +5,7 @@ import '../whiz/components/ConfirmationDialog';
 
 import AppUtil from '../whiz/app/AppUtil';
 
-export default class GemApp extends BaseComponent {
+export default class TouringApp extends BaseComponent {
     render() {
         renderLit(html`
             <div class="app-content"></div>
@@ -16,4 +16,4 @@ export default class GemApp extends BaseComponent {
         AppUtil.appToast = this.querySelector("wa-toast"); 
     }
 }
-customElements.define("touring-app", GemApp);
+customElements.define("touring-app", TouringApp);
