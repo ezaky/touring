@@ -30,6 +30,7 @@ const Plugin:PepitsPlugin = {
             id: "touring.tourStop",
             tableName: "tour_stops",
             controllerUrl: "/touring/tour-stops",
+            dataHandler: () => import("./TourStopsDataHandler.js"), 
             isPublic: true,
             fields: [
                 {name: "id"},

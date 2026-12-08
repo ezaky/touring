@@ -5,12 +5,15 @@ import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import FileUtil from "../pepits/util/FileUtil";
 import CloudProviders from "../cloud/CloudProviders";
 import { FindQuery } from "../pepits/entities/FindQuery";
-import { FindQueryResult, UpdateQueryResult } from "shared/pepits/entities/QueryDefs";
+import { CreateQueryResult, FindQueryResult, UpdateQueryResult } from "shared/pepits/entities/QueryDefs";
 import StringUtil from "shared/pepits/util/StringUtil";
 import { GcpConfig } from "../gcp/GcpDefs";
 import { FileDescriptor } from "../cloud/CloudDefs";
 import sanitizeHtml from 'sanitize-html';
 import ServerPerformerUtil from "./ServerPerformerUtil";
+import EnvUtil from "../pepits/util/EnvUtil";
+import EmailSender, { EmailSenderType } from "../app/EmailSender";
+import { ServerAppConst } from "../app/ServerAppDefs";
 
 const PerformerEntityType = "touring.performer";
 const GcpImageUrl = `https://storage.googleapis.com/${GcpConfig.bucketName}/{0}`;
@@ -34,6 +37,19 @@ export default class PerformersDataHandler extends EntitiesDataHandler {
     async preCreate(query: PersistQuery) {
         const entity = query.getEntity();
         entity["slug"] = await ServerPerformerUtil.getUniqueSlug(entity.name, query.getContext());
+    }
+    async postCreate(result: CreateQueryResult, query: PersistQuery) {
+        if (EnvUtil.isProduction()) {
+            new EmailSender().send({
+                resendOptions: {
+                    subject: "Performer Created",
+                    to: [ServerAppConst.adminEmail]
+                },
+                text: `Performer created:\n\n${JSON.stringify(_.omit(query.getEntity(), "password"))}`,
+                senderType: EmailSenderType.Admin,
+                isPlainText: true
+            });
+        }
     }
     async preUpdate(query: PersistQuery) {
         const context: ControllerContext = query.getContext();

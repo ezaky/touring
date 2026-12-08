@@ -5,9 +5,6 @@ import * as _ from "lodash-es";
 import argon2 from 'argon2';
 import DbManager from "../pepits/entities/DbManager";
 import LoginManager from "../pepits/sessions/LoginManager";
-import EnvUtil from "../pepits/util/EnvUtil";
-import EmailSender, { EmailSenderType } from "../app/EmailSender";
-import { ServerAppConst } from "../app/ServerAppDefs";
 
 const PerformerEntityType = "touring.performer";
 
@@ -49,17 +46,6 @@ export default class NewPerformerController {
             entityTypeId: PerformerEntityType,
             entity
         }, context);
-        if (EnvUtil.isProduction()) {
-            new EmailSender().send({
-                resendOptions: {
-                    subject: "Performer Created",
-                    to: [ServerAppConst.adminEmail]
-                },
-                text: `The following performer has been created:\n\n${JSON.stringify(_.omit(entity, "password"))}`,
-                senderType: EmailSenderType.Admin,
-                isPlainText: true
-            });
-        }
         return {entityId: response.entityId}
     }
 }
