@@ -1,5 +1,5 @@
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
-import DbManager from "../whiz/entities/DbManager";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
+import DbManager from "../pepits/entities/DbManager";
 
 const PerformerEntityType = "touring.performer";
 

@@ -1,4 +1,4 @@
-import { ModuleSpec } from "../../shared/whiz/plugins/PluginDefs.js"
+import { ModuleSpec } from "../../shared/pepits/plugins/PluginDefs.js"
 
 const ModuleMap: {[key: string]: ModuleSpec} = {
     "app/MainPage": () => import("./app/MainPage"),
@@ -12,26 +12,26 @@ const ModuleMap: {[key: string]: ModuleSpec} = {
     "website/NewPerformerPage": () => import("./website/NewPerformerPage"),
     "website/UnsubscribePage": () => import("./website/UnsubscribePage"),
 
-    "whiz/renderers/DateRenderer": () => import("./whiz/renderers/DateRenderer"),
-    "whiz/renderers/BooleanRenderer": () => import("./whiz/renderers/BooleanRenderer"),
-    "whiz/renderers/ArrayRenderer": () => import("./whiz/renderers/ArrayRenderer"),
-    "whiz/renderers/UrlRenderer": () => import("./whiz/renderers/UrlRenderer"),
-    "whiz/entities/EntityCommandsProvider": () => import("./whiz/entities/EntityCommandsProvider"),
-    "whiz/entities/EntityForm": () => import("./whiz/entities/EntityForm"),
+    "pepits/renderers/DateRenderer": () => import("./pepits/renderers/DateRenderer"),
+    "pepits/renderers/BooleanRenderer": () => import("./pepits/renderers/BooleanRenderer"),
+    "pepits/renderers/ArrayRenderer": () => import("./pepits/renderers/ArrayRenderer"),
+    "pepits/renderers/UrlRenderer": () => import("./pepits/renderers/UrlRenderer"),
+    "pepits/entities/EntityCommandsProvider": () => import("./pepits/entities/EntityCommandsProvider"),
+    "pepits/entities/EntityForm": () => import("./pepits/entities/EntityForm"),
 
-    "whiz/components/Dialog": () => import("./whiz/components/Dialog"),
+    "pepits/components/Dialog": () => import("./pepits/components/Dialog"),
 
-    "whiz/forms/Form": () => import("./whiz/forms/Form"),
-    "whiz/forms/TextFormField": () => import("./whiz/forms/TextFormField"),
-    "whiz/forms/BooleanFormField": () => import("./whiz/forms/BooleanFormField"),
-    "whiz/forms/EnumFormField": () => import("./whiz/forms/EnumFormField"),
-    "whiz/forms/NumberFormField": () => import("./whiz/forms/NumberFormField"),
-    "whiz/forms/DateFormField": () => import("./whiz/forms/DateFormField"),
-    "whiz/forms/DateRangeFormField": () => import("./whiz/forms/DateRangeFormField"),
-    "whiz/forms/FileFormField": () => import("./whiz/forms/FileFormField"),
-    "whiz/forms/EntitiesFormField": () => import("./whiz/forms/EntitiesFormField"),
-    "whiz/forms/StaticTextFormField": () => import("./whiz/forms/StaticTextFormField"),
-    "whiz/renderers/EnumRenderer": () => import("./whiz/renderers/EnumRenderer")
+    "pepits/forms/Form": () => import("./pepits/forms/Form"),
+    "pepits/forms/TextFormField": () => import("./pepits/forms/TextFormField"),
+    "pepits/forms/BooleanFormField": () => import("./pepits/forms/BooleanFormField"),
+    "pepits/forms/EnumFormField": () => import("./pepits/forms/EnumFormField"),
+    "pepits/forms/NumberFormField": () => import("./pepits/forms/NumberFormField"),
+    "pepits/forms/DateFormField": () => import("./pepits/forms/DateFormField"),
+    "pepits/forms/DateRangeFormField": () => import("./pepits/forms/DateRangeFormField"),
+    "pepits/forms/FileFormField": () => import("./pepits/forms/FileFormField"),
+    "pepits/forms/EntitiesFormField": () => import("./pepits/forms/EntitiesFormField"),
+    "pepits/forms/StaticTextFormField": () => import("./pepits/forms/StaticTextFormField"),
+    "pepits/renderers/EnumRenderer": () => import("./pepits/renderers/EnumRenderer")
 };
 
 export default ModuleMap;

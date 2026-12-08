@@ -1,9 +1,9 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from 'lit-html';  
 import '@web.awesome.me/webawesome-pro/dist/components/toast/toast.js';
-import '../whiz/components/ConfirmationDialog';
+import '../pepits/components/ConfirmationDialog';
 
-import AppUtil from '../whiz/app/AppUtil';
+import AppUtil from '../pepits/app/AppUtil';
 
 export default class TouringApp extends BaseComponent {
     render() {

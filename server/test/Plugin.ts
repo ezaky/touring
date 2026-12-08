@@ -1,8 +1,8 @@
-import { WhizPlugin, PageExtension, PluginConst } from "shared/whiz/plugins/PluginDefs"
-import { ControllerExtension, ControllersPointId } from "../whiz/plugins/ServerPluginDefs.js";
-import EnvUtil from "../whiz/util/EnvUtil.js";
+import { PepitsPlugin, PageExtension, PluginConst } from "shared/pepits/plugins/PluginDefs"
+import { ControllerExtension, ControllersPointId } from "../pepits/plugins/ServerPluginDefs.js";
+import EnvUtil from "../pepits/util/EnvUtil.js";
 
-const plugin:WhizPlugin = {
+const plugin:PepitsPlugin = {
     id: "touring.test",
 
     extensions: [

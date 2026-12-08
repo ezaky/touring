@@ -1,23 +1,23 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
 import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { msg, str } from '@lit/localize';
-import { Entity } from "shared/whiz/entities/QueryDefs";
+import { Entity } from "shared/pepits/entities/QueryDefs";
 import "./FanPage.css";
-import HttpCommand from "../whiz/commands/HttpCommand";
-import "../whiz/components/Dialog";
-import { EntityField } from "shared/whiz/entities/EntityField";
-import { DialogButtonCancel, DialogButtonOk, DialogProps, DialogSubmitSpec } from "../whiz/components/DialogDefs";
+import HttpCommand from "../pepits/commands/HttpCommand";
+import "../pepits/components/Dialog";
+import { EntityField } from "shared/pepits/entities/EntityField";
+import { DialogButtonCancel, DialogButtonOk, DialogProps, DialogSubmitSpec } from "../pepits/components/DialogDefs";
 import '@web.awesome.me/webawesome-pro/dist/components/divider/divider.js';
-import QueryCommand from "../whiz/entities/QueryCommand";
-import AppUtil from "../whiz/app/AppUtil";
-import GeoUtil from "../whiz/util/GeoUtil";
-import AppStateManager from "../whiz/app/AppStateManager";
-import AsyncUtil from "shared/whiz/util/AsyncUtil";
+import QueryCommand from "../pepits/entities/QueryCommand";
+import AppUtil from "../pepits/app/AppUtil";
+import GeoUtil from "../pepits/util/GeoUtil";
+import AppStateManager from "../pepits/app/AppStateManager";
+import AsyncUtil from "shared/pepits/util/AsyncUtil";
 import PerformerUtil from "../performers/PerformerUtil";
 import * as _ from "lodash-es";
-import DateUtil from "../whiz/util/DateUtil";
+import DateUtil from "../pepits/util/DateUtil";
 
 const GeoPlaceEntityType = "touring.geoPlace";
 const SubscriptionEntityType = "touring.fanSubscription";
@@ -162,7 +162,7 @@ export default class FanPage extends BaseComponent {
         }
         return html`
             <h2 class="fan-section-heading">${msg("Subscribe")}</h2>
-            <whiz-dialog .props=${dialogProps}></whiz-dialog>
+            <pepits-dialog .props=${dialogProps}></pepits-dialog>
             <p class="form-footnote">
                 ${msg("Emails are sent for tour dates within 30 km. Unsubscribe anytime.")}
             </p>

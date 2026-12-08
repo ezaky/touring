@@ -1,17 +1,17 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
 import { msg } from '@lit/localize';
-import SessionsManager from "../whiz/app/SessionsManager";
-import QueryCommand from "../whiz/entities/QueryCommand";
+import SessionsManager from "../pepits/app/SessionsManager";
+import QueryCommand from "../pepits/entities/QueryCommand";
 import { AppConst } from "shared/app/AppDefs";
 import * as _ from "lodash-es";
 import "./PerformerPage.css";
-import { Entity } from "shared/whiz/entities/QueryDefs";
+import { Entity } from "shared/pepits/entities/QueryDefs";
 import "./TourStops";
 import "./PerformerProfile";
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
 import '@web.awesome.me/webawesome-pro/dist/components/tooltip/tooltip.js';
-import RenderingUtil from "../whiz/renderers/RenderingUtil";
+import RenderingUtil from "../pepits/renderers/RenderingUtil";
 
 const PerformerEntityType = "touring.performer";
 

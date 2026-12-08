@@ -1,8 +1,8 @@
 
 import { Request as ExpressRequest } from "express";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import * as _ from "lodash-es";
-import EnvUtil from "../whiz/util/EnvUtil";
+import EnvUtil from "../pepits/util/EnvUtil";
 import EmailSender, { EmailSenderType } from "../app/EmailSender";
 import { ServerAppConst } from "../app/ServerAppDefs";
 

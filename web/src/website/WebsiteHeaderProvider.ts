@@ -1,7 +1,7 @@
-import AppUtil from "../whiz/app/AppUtil";
-import Router from "../whiz/app/Router";
-import SessionsManager from "../whiz/app/SessionsManager";
-import { CommandSpec } from "../whiz/commands/CommandDefs";
+import AppUtil from "../pepits/app/AppUtil";
+import Router from "../pepits/app/Router";
+import SessionsManager from "../pepits/app/SessionsManager";
+import { CommandSpec } from "../pepits/commands/CommandDefs";
 import { msg } from '@lit/localize';
 
 export default class WebsiteHeaderProvider {

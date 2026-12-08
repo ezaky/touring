@@ -1,12 +1,12 @@
 import { Bucket, Storage } from "@google-cloud/storage";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
-import logger from "../whiz/server/Logger";
-import EnvUtil from "../whiz/util/EnvUtil";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
+import logger from "../pepits/server/Logger";
+import EnvUtil from "../pepits/util/EnvUtil";
 import CloudStorageProvider, { DefaultUrlExpirySeconds } from "../cloud/CloudStorageProvider";
 import { FileDescriptor } from "../cloud/CloudDefs";
 import { GcpConfig } from "./GcpDefs";
 import GcpClients from "./GcpClients";
-import StringUtil from "shared/whiz/util/StringUtil";
+import StringUtil from "shared/pepits/util/StringUtil";
 
 let _bucket: Bucket;
 

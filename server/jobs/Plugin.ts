@@ -1,8 +1,8 @@
-import { WhizPlugin, InitializerExtension, PluginConst} from "shared/whiz/plugins/PluginDefs";
+import { PepitsPlugin, InitializerExtension, PluginConst} from "shared/pepits/plugins/PluginDefs";
 import { AppConst } from "shared/app/AppDefs";
-import { ServerInitializersPointId } from "../whiz/plugins/ServerPluginDefs.js";
+import { ServerInitializersPointId } from "../pepits/plugins/ServerPluginDefs.js";
 
-const Plugin:WhizPlugin = {
+const Plugin:PepitsPlugin = {
     id: "pepits.jobs",
 
     extensionPoints: [

@@ -1,7 +1,7 @@
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import fs from "fs/promises";
 import * as _ from "lodash-es";
-import DbManager from "../whiz/entities/DbManager";
+import DbManager from "../pepits/entities/DbManager";
 import GeoPlaceUtil from "shared/util/GeoPlaceUtil";
 
 // https://download.geonames.org/export/dump/

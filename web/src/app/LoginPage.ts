@@ -1,15 +1,15 @@
-import BaseComponent from "../whiz/components/BaseComponent"
+import BaseComponent from "../pepits/components/BaseComponent"
 import { html, render as renderLit } from 'lit-html';
 import "./LoginPage.css";
-import { FormProps } from "../whiz/forms/FormDefs";
-import { DialogButtonCancel, DialogButtonOk, DialogProps, DialogSubmitSpec } from "../whiz/components/DialogDefs";
-import "../whiz/components/Dialog";
-import HttpCommand from "../whiz/commands/HttpCommand";
+import { FormProps } from "../pepits/forms/FormDefs";
+import { DialogButtonCancel, DialogButtonOk, DialogProps, DialogSubmitSpec } from "../pepits/components/DialogDefs";
+import "../pepits/components/Dialog";
+import HttpCommand from "../pepits/commands/HttpCommand";
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
-import AppUtil from "../whiz/app/AppUtil";
-import { SessionUserData, UnauthorizedStatus } from "shared/whiz/sessions/SessionDefs";
-import { SemanticType } from "shared/whiz/entities/EntityField";
-import SessionsManager from "../whiz/app/SessionsManager";
+import AppUtil from "../pepits/app/AppUtil";
+import { SessionUserData, UnauthorizedStatus } from "shared/pepits/sessions/SessionDefs";
+import { SemanticType } from "shared/pepits/entities/EntityField";
+import SessionsManager from "../pepits/app/SessionsManager";
 
 const LoginTitle = "Log in to Pepits Touring";
 const SubmitButtonLabel = "Log in";
@@ -45,15 +45,15 @@ export default class LoginPage extends BaseComponent {
         renderLit(html`
             <wa-icon name="gem" variant="light" class="logo-icon"></wa-icon>
             <div class="login-title">${LoginTitle}</div>
-            <whiz-dialog .props=${dialogProps}></whiz-dialog>            
+            <pepits-dialog .props=${dialogProps}></pepits-dialog>            
         `, this);
     }
     promise() {
-        return this.querySelector<any>("whiz-dialog").promise();
+        return this.querySelector<any>("pepits-dialog").promise();
     }
     private _handleSubmit = async (spec: DialogSubmitSpec) => {
         let command = new HttpCommand({
-            url: "/whiz/login",
+            url: "/pepits/login",
             params: {
                 email: spec.values.email,
                 password: spec.values.password

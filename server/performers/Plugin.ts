@@ -1,8 +1,8 @@
-import { WhizPlugin, PluginConst, PageExtension, EntityTypeExtension, EntityTypesPointId, UnhostedPagesPointId} from "shared/whiz/plugins/PluginDefs";
-import { ControllerExtension, ControllersPointId } from "../whiz/plugins/ServerPluginDefs.js";
-import { EntityRelationType } from "shared/whiz/entities/EntityRelationField.js";
+import { PepitsPlugin, PluginConst, PageExtension, EntityTypeExtension, EntityTypesPointId, UnhostedPagesPointId} from "shared/pepits/plugins/PluginDefs";
+import { ControllerExtension, ControllersPointId } from "../pepits/plugins/ServerPluginDefs.js";
+import { EntityRelationType } from "shared/pepits/entities/EntityRelationField.js";
 
-const Plugin:WhizPlugin = {
+const Plugin:PepitsPlugin = {
     id: "touring.performers",
 
     extensions: [

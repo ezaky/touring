@@ -1,15 +1,15 @@
 import { html, render as renderLit } from "lit-html";
-import QueryCommand from "../whiz/entities/QueryCommand";
+import QueryCommand from "../pepits/entities/QueryCommand";
 import '@web.awesome.me/webawesome-pro/dist/components/combobox/combobox.js';
 import '@web.awesome.me/webawesome-pro/dist/components/option/option.js';
 import * as _ from "lodash-es";
-import { Operator } from "shared/whiz/entities/Operator";
+import { Operator } from "shared/pepits/entities/Operator";
 import GeoPlaceUtil from "shared/util/GeoPlaceUtil";
-import GeoUtil from "../whiz/util/GeoUtil";
-import FormField from "../whiz/forms/FormField";
+import GeoUtil from "../pepits/util/GeoUtil";
+import FormField from "../pepits/forms/FormField";
 import { msg } from '@lit/localize';
-import RenderingUtil from "../whiz/renderers/RenderingUtil";
-import { Criteria, Entity } from "shared/whiz/entities/QueryDefs";
+import RenderingUtil from "../pepits/renderers/RenderingUtil";
+import { Criteria, Entity } from "shared/pepits/entities/QueryDefs";
 
 const GeoPlaceEntityType = "touring.geoPlace";
 const MinSearchLen = 3;

@@ -1,0 +1,19 @@
+pepits-dialog {
+    display: flex;
+    flex-direction: column;
+}
+pepits-dialog wa-scroller {
+    flex-grow: 1;
+}
+pepits-dialog .dialog-footer {
+    text-align: right;
+    margin-top: var(--wa-space-l);
+}
+pepits-dialog wa-dialog::part(body) {
+    /* overrid the 1.15rem */
+    padding-top: 0.7rem;
+}
+pepits-dialog wa-dialog .dialog-content {
+    /* for the progress to show in whole */
+    min-height: 50px;
+}

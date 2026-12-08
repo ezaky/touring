@@ -1,8 +1,8 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
-import HttpCommand from "../whiz/commands/HttpCommand";
+import HttpCommand from "../pepits/commands/HttpCommand";
 import * as _ from "lodash-es";
-import UrlUtil from "../whiz/util/UrlUtil";
+import UrlUtil from "../pepits/util/UrlUtil";
 import { msg } from '@lit/localize';
 
 const UrlParam = "p";

@@ -1,11 +1,11 @@
 import { Request as ExpressRequest } from "express";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
-import { LoginUserData } from "../whiz/sessions/ServerSessionDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
+import { LoginUserData } from "../pepits/sessions/ServerSessionDefs";
 import argon2 from 'argon2';
-import DbManager from "../whiz/entities/DbManager";
-import { Entity } from "shared/whiz/entities/QueryDefs";
+import DbManager from "../pepits/entities/DbManager";
+import { Entity } from "shared/pepits/entities/QueryDefs";
 import * as _ from "lodash-es";
-import UserRole from "shared/whiz/tenants/UserRole";
+import UserRole from "shared/pepits/tenants/UserRole";
 
 const PerformerEntityType = "touring.performer";
 

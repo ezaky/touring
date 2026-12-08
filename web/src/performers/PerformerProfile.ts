@@ -1,4 +1,4 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
 import { msg } from '@lit/localize';
 import * as _ from "lodash-es";
@@ -6,11 +6,11 @@ import "./PerformerProfile.css";
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
 import '@web.awesome.me/webawesome-pro/dist/components/file-input/file-input.js';
 import '@web.awesome.me/webawesome-pro/dist/components/tooltip/tooltip.js';
-import QueryCommand, { QueryCommandProps } from "../whiz/entities/QueryCommand";
-import { Entity, QueryType } from "shared/whiz/entities/QueryDefs";
-import "../whiz/components/HtmlEditor";
-import ObjectUtil from "shared/whiz/util/ObjectUtil";
-import RenderingUtil from "../whiz/renderers/RenderingUtil";
+import QueryCommand, { QueryCommandProps } from "../pepits/entities/QueryCommand";
+import { Entity, QueryType } from "shared/pepits/entities/QueryDefs";
+import "../pepits/components/HtmlEditor";
+import ObjectUtil from "shared/pepits/util/ObjectUtil";
+import RenderingUtil from "../pepits/renderers/RenderingUtil";
 
 const PerformerEntityType = "touring.performer";
 const ImageFiles = "image/png, image/webp, image/gif, image/jpeg";

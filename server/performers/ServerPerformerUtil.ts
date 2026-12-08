@@ -1,5 +1,5 @@
-import { Operator } from "shared/whiz/entities/Operator";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { Operator } from "shared/pepits/entities/Operator";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import * as _ from "lodash-es";
 
 const PerformerEntityType = "touring.performer";

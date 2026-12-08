@@ -1,15 +1,15 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
-import "../whiz/components/Dialog";
+import "../pepits/components/Dialog";
 import '@web.awesome.me/webawesome-pro/dist/components/divider/divider.js';
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
-import { DialogButtonCancel, DialogButtonOk, DialogProps, DialogSubmitSpec } from "../whiz/components/DialogDefs";
-import HttpCommand from "../whiz/commands/HttpCommand";
+import { DialogButtonCancel, DialogButtonOk, DialogProps, DialogSubmitSpec } from "../pepits/components/DialogDefs";
+import HttpCommand from "../pepits/commands/HttpCommand";
 import * as _ from "lodash-es";
-import { EntityField, SemanticType } from "shared/whiz/entities/EntityField";
-import AppUtil from "../whiz/app/AppUtil";
+import { EntityField, SemanticType } from "shared/pepits/entities/EntityField";
+import AppUtil from "../pepits/app/AppUtil";
 import { msg, str } from '@lit/localize';
-import AppStateManager from "../whiz/app/AppStateManager";
+import AppStateManager from "../pepits/app/AppStateManager";
 
 const UserExistsError = msg("There is already a performer with this email. Use the login link if you already have an account.");
 const NewAccountSuccess = msg("Your account has been created successfully. Welcome to Pepits Touring!");
@@ -84,13 +84,13 @@ export default class NewPerformerPage extends BaseComponent {
                     <h1 class="page-title">${title}</h1>
                     <p class="page-subtitle">${subTitle}</p>
                 </header>
-                <whiz-dialog .props=${dialogProps}></whiz-dialog>
+                <pepits-dialog .props=${dialogProps}></pepits-dialog>
                 <p class="pepits-muted-text" style="text-align: center; padding-top: var(--wa-space-l)">
                     ${msg("Already have an account?")} <a href="#" @click=${this._onLoginClick}>${msg("Log in")}</a>
                 </p>
             </main>
         `, this);
-        this.querySelector("whiz-dialog").addEventListener("whiz-rendered", this._onDialogRendered);
+        this.querySelector("pepits-dialog").addEventListener("pepits-rendered", this._onDialogRendered);
     }
     private _onDialogRendered = (e) => {
         const element = e.srcElement;

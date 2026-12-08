@@ -1,8 +1,8 @@
-import BaseComponent from "../whiz/components/BaseComponent";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
 import { msg } from '@lit/localize';
 import "./HomePage.css";
-import Router from "../whiz/app/Router";
+import Router from "../pepits/app/Router";
 
 export default class HomePage extends BaseComponent {
     render() {

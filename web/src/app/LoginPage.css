@@ -18,9 +18,9 @@ login-page .login-title {
     font-weight: 500;
     color: #423D36;
 }
-login-page whiz-dialog {
+login-page pepits-dialog {
     width: 100%;
 }
-login-page whiz-dialog wa-button {
+login-page pepits-dialog wa-button {
     width: 100%;
 }

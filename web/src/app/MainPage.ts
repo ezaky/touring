@@ -1,20 +1,20 @@
-import BaseComponent from '../whiz/components/BaseComponent';
-import { AppExtension, AppsPointId, PluginConst } from 'shared/whiz/plugins/PluginDefs';
+import BaseComponent from '../pepits/components/BaseComponent';
+import { AppExtension, AppsPointId, PluginConst } from 'shared/pepits/plugins/PluginDefs';
 import { html, render as renderLit } from 'lit-html';  
-import ExtensionHostRenderer from "../whiz/plugins/ExtensionHostRenderer";
-import { PageExtension, PageNavSpec } from '../whiz/plugins/WebPluginDefs';
-import WebModuleLoader from '../whiz/app/WebModuleLoader';
+import ExtensionHostRenderer from "../pepits/plugins/ExtensionHostRenderer";
+import { PageExtension, PageNavSpec } from '../pepits/plugins/WebPluginDefs';
+import WebModuleLoader from '../pepits/app/WebModuleLoader';
 import '@web.awesome.me/webawesome-pro/dist/components/icon/icon.js';
 import '@web.awesome.me/webawesome-pro/dist/components/page/page.js';
-import '../whiz/commands/CommandsViewer';
+import '../pepits/commands/CommandsViewer';
 import './MainPage.css';
 import * as _ from "lodash-es";
-import PluginsManager from 'shared/whiz/plugins/PluginsManager';
+import PluginsManager from 'shared/pepits/plugins/PluginsManager';
 import { msg } from '@lit/localize';
-import LocalizationManager from '../whiz/app/LocalizationManager';
-import { CommandSpec } from '../whiz/commands/CommandDefs';
-import AppUtil from '../whiz/app/AppUtil';
-import AppStateManager from '../whiz/app/AppStateManager';
+import LocalizationManager from '../pepits/app/LocalizationManager';
+import { CommandSpec } from '../pepits/commands/CommandDefs';
+import AppUtil from '../pepits/app/AppUtil';
+import AppStateManager from '../pepits/app/AppStateManager';
 import WebsiteHeaderProvider from '../website/WebsiteHeaderProvider';
 import AppHeaderProvider from './AppHeaderProvider';
 
@@ -85,7 +85,7 @@ export default class MainPage extends BaseComponent {
                 </div>
                 ${commands ? html`
                     <div class="header-right">
-                        <whiz-commands .props=${{commands: commands}}></whiz-commands>
+                        <pepits-commands .props=${{commands: commands}}></pepits-commands>
                     </div>
                 ` : ""}
             </div>

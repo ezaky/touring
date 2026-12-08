@@ -1,8 +1,8 @@
 import { CreateEmailOptions, Resend } from "resend";
-import FileUtil from "../whiz/util/FileUtil";
-import StringUtil from "shared/whiz/util/StringUtil";
+import FileUtil from "../pepits/util/FileUtil";
+import StringUtil from "shared/pepits/util/StringUtil";
 import { ServerAppConst } from "./ServerAppDefs";
-import logger from "../whiz/server/Logger";
+import logger from "../pepits/server/Logger";
 
 export enum EmailSenderType {
     Admin = "Admin",

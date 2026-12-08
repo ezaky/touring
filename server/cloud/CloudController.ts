@@ -1,8 +1,8 @@
 import { Request as ExpressRequest } from "express";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import { CloudSchedulerClient } from '@google-cloud/scheduler';
 import JobsManager, { CreateJobParams } from "../jobs/JobsManager";
-import logger from "../whiz/server/Logger";
+import logger from "../pepits/server/Logger";
 import { GcpConfig } from "../gcp/GcpDefs";
 
 const DevNameSuffix = "-dev";

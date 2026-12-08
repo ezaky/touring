@@ -1,14 +1,14 @@
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
-import DbManager from "../whiz/entities/DbManager";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
+import DbManager from "../pepits/entities/DbManager";
 import * as _ from "lodash-es";
 import JobHandler from "../jobs/JobHandler";
-import logger from "../whiz/server/Logger";
-import SqlDb from "../whiz/sql/SqlDb";
+import logger from "../pepits/server/Logger";
+import SqlDb from "../pepits/sql/SqlDb";
 import EmailTemplates from "./EmailTemplates";
-import StringUtil from "shared/whiz/util/StringUtil";
+import StringUtil from "shared/pepits/util/StringUtil";
 import EmailSender, { EmailSenderType } from "../app/EmailSender";
-import ServerAsyncUtil from "../whiz/util/ServerAsyncUtil";
-import ServerUtil from "../whiz/server/ServerUtil";
+import ServerAsyncUtil from "../pepits/util/ServerAsyncUtil";
+import ServerUtil from "../pepits/server/ServerUtil";
 
 const Sql = `SELECT DISTINCT
   fs.id AS subscription_id,

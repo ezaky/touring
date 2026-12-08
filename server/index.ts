@@ -1,3 +1,3 @@
-import Server from "./whiz/server/Server";
+import Server from "./pepits/server/Server";
 
 new Server();

@@ -1,9 +1,9 @@
 
 import { Request as ExpressRequest } from "express";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import * as _ from "lodash-es";
 import ServerPerformerUtil from "./ServerPerformerUtil";
-import ServerUtil from "../whiz/server/ServerUtil";
+import ServerUtil from "../pepits/server/ServerUtil";
 
 export default class PreviewUrlController {
     async handleGet(req: ExpressRequest, context: ControllerContext) {

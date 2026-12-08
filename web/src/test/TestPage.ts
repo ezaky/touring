@@ -1,5 +1,5 @@
-import HttpCommand from "../whiz/commands/HttpCommand";
-import BaseComponent from "../whiz/components/BaseComponent";
+import HttpCommand from "../pepits/commands/HttpCommand";
+import BaseComponent from "../pepits/components/BaseComponent";
 import { html, render as renderLit } from "lit-html";
 import '@web.awesome.me/webawesome-pro/dist/components/combobox/combobox.js';
 import * as _ from "lodash-es";

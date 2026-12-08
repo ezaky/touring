@@ -1,7 +1,7 @@
-import { WhizPlugin } from "shared/whiz/plugins/PluginDefs"
-import { ControllerExtension, ControllersPointId } from "../whiz/plugins/ServerPluginDefs.js";
+import { PepitsPlugin } from "shared/pepits/plugins/PluginDefs"
+import { ControllerExtension, ControllersPointId } from "../pepits/plugins/ServerPluginDefs.js";
 
-const Plugin:WhizPlugin = {
+const Plugin:PepitsPlugin = {
     id: "pepits.tenants",
 
     extensions: [

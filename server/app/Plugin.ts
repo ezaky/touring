@@ -1,8 +1,8 @@
-import { WhizPlugin, AppExtension, AppsPointId, PluginConst, PageExtension, MainPagePointId, EntityTypeExtension, EntityTypesPointId} from "shared/whiz/plugins/PluginDefs";
-import { DbPointId, LoginProviderExtension, LoginProvidersPointId, SqlDbExtension, RequestPathHandlerPointId, RequestPathHandlerExtension } from "../whiz/plugins/ServerPluginDefs.js";
+import { PepitsPlugin, AppExtension, AppsPointId, PluginConst, PageExtension, MainPagePointId, EntityTypeExtension, EntityTypesPointId} from "shared/pepits/plugins/PluginDefs";
+import { DbPointId, LoginProviderExtension, LoginProvidersPointId, SqlDbExtension, RequestPathHandlerPointId, RequestPathHandlerExtension } from "../pepits/plugins/ServerPluginDefs.js";
 import { AppConst, JobHandlerExtension } from "shared/app/AppDefs.js";
 
-const Plugin:WhizPlugin = {
+const Plugin:PepitsPlugin = {
     id: "touring.app",
 
     extensionPoints: [
@@ -26,7 +26,7 @@ const Plugin:WhizPlugin = {
         <SqlDbExtension> {
           pointId: DbPointId,
           id: "touring.db",
-          module: () => import("../whiz/db/PostgresDb.js"),
+          module: () => import("../pepits/db/PostgresDb.js"),
           label: "touringDb",
           dbOptions: {
             database: process.env.DATABASE_NAME, 

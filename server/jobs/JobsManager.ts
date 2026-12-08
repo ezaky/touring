@@ -1,17 +1,17 @@
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
-import ControllersManager from "../whiz/controllers/ControllersManager";
-import { ControllersPointId } from "../whiz/plugins/ServerPluginDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
+import ControllersManager from "../pepits/controllers/ControllersManager";
+import { ControllersPointId } from "../pepits/plugins/ServerPluginDefs";
 import { Request as ExpressRequest } from "express";
 import { CloudTasksClient } from '@google-cloud/tasks';
 import { CloudSchedulerClient } from '@google-cloud/scheduler';
 import CronExpressionParser from 'cron-parser';
-import PluginsManager from "shared/whiz/plugins/PluginsManager";
+import PluginsManager from "shared/pepits/plugins/PluginsManager";
 import { AppConst, JobHandlerExtension } from "shared/app/AppDefs";
-import ModuleLoader from "shared/whiz/plugins/ModuleLoader";
+import ModuleLoader from "shared/pepits/plugins/ModuleLoader";
 import JobHandler from "./JobHandler";
-import ServerUtil from "../whiz/server/ServerUtil";
-import logger from "../whiz/server/Logger";
-import EnvUtil from "../whiz/util/EnvUtil";
+import ServerUtil from "../pepits/server/ServerUtil";
+import logger from "../pepits/server/Logger";
+import EnvUtil from "../pepits/util/EnvUtil";
 import { GcpConfig } from "../gcp/GcpDefs";
 
 const SchedulerUri = "/api/jobs";

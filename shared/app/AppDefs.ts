@@ -1,4 +1,4 @@
-import { Extension, ModuleSpec } from "../whiz/plugins/PluginDefs"
+import { Extension, ModuleSpec } from "../pepits/plugins/PluginDefs"
 
 export const AppConst = {
     devWebUrl: "http://localhost:8080",

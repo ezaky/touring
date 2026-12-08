@@ -1,9 +1,9 @@
-import { PersistQuery } from "../whiz/entities/Query";
+import { PersistQuery } from "../pepits/entities/Query";
 import * as _ from "lodash-es";
-import EntitiesDataHandler from "../whiz/entities/EntitiesDataHandler";
-import { CreateQueryResult } from "shared/whiz/entities/QueryDefs";
-import SqlDb from "../whiz/sql/SqlDb";
-import StringUtil from "shared/whiz/util/StringUtil";
+import EntitiesDataHandler from "../pepits/entities/EntitiesDataHandler";
+import { CreateQueryResult } from "shared/pepits/entities/QueryDefs";
+import SqlDb from "../pepits/sql/SqlDb";
+import StringUtil from "shared/pepits/util/StringUtil";
 
 const LocationSql = "UPDATE geo_places SET location=ST_SetSRID(ST_MakePoint({0}, {1}), 4326)::geography WHERE id='{2}'";
 

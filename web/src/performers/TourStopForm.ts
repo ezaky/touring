@@ -1,11 +1,11 @@
 import * as _ from "lodash-es";
-import EntityForm from "../whiz/entities/EntityForm";
-import { EntityFormProps } from '../whiz/entities/EntityDefs';
-import { EntityField } from "shared/whiz/entities/EntityField";
+import EntityForm from "../pepits/entities/EntityForm";
+import { EntityFormProps } from '../pepits/entities/EntityDefs';
+import { EntityField } from "shared/pepits/entities/EntityField";
 import { msg, str } from '@lit/localize';
-import { Entity } from "shared/whiz/entities/QueryDefs";
-import { DialogSubmitSpec } from "../whiz/components/DialogDefs";
-import DateUtil from "../whiz/util/DateUtil";
+import { Entity } from "shared/pepits/entities/QueryDefs";
+import { DialogSubmitSpec } from "../pepits/components/DialogDefs";
+import DateUtil from "../pepits/util/DateUtil";
 
 const TourStopEntityType = "touring.tourStop";
 
@@ -28,7 +28,7 @@ export default class TourStopForm extends EntityForm<TourStopFormProps> {
                 name: "$date_range",
                 label: msg("Stop Dates"),
                 formField: {
-                    moduleKey: "whiz/forms/DateRangeFormField",
+                    moduleKey: "pepits/forms/DateRangeFormField",
                     attributes: {
                         "disable-past": true,
                         "hint": msg("Select start and end dates (click twice for a single date).")

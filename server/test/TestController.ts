@@ -1,5 +1,5 @@
 import { Request as ExpressRequest } from "express";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import * as _ from "lodash-es";
 import GeoImporter from "./GeoImporter";
 import FansNotifier from "../fans/FansNotifier";

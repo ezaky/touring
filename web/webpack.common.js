@@ -13,7 +13,7 @@ module.exports = {
     extensions: ['.ts', '.js'],
     /*
     // This tells the resolver: "If you see .js, it might actually be a .ts file". 
-    // Added for the WhizModuleMap import
+    // Added for the PepitsModuleMap import
     extensionAlias: {
       '.js': ['.ts', '.js']
     }

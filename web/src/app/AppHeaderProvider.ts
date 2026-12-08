@@ -1,11 +1,11 @@
 import { html } from "lit-html";
-import AppUtil from "../whiz/app/AppUtil";
-import SessionsManager from "../whiz/app/SessionsManager";
-import { CommandAppearance, CommandSpec } from "../whiz/commands/CommandDefs";
-import { DialogSubmitSpec } from "../whiz/components/DialogDefs";
-import Dialog from "../whiz/components/Dialog";
-import HttpCommand from "../whiz/commands/HttpCommand";
-import Router from "../whiz/app/Router";
+import AppUtil from "../pepits/app/AppUtil";
+import SessionsManager from "../pepits/app/SessionsManager";
+import { CommandAppearance, CommandSpec } from "../pepits/commands/CommandDefs";
+import { DialogSubmitSpec } from "../pepits/components/DialogDefs";
+import Dialog from "../pepits/components/Dialog";
+import HttpCommand from "../pepits/commands/HttpCommand";
+import Router from "../pepits/app/Router";
 import CustomerMessageReason from "shared/tenants/CustomerMessageReason";
 import { msg } from '@lit/localize';
 

@@ -1,11 +1,11 @@
 
 import { Request as ExpressRequest } from "express";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import * as _ from "lodash-es";
 import argon2 from 'argon2';
-import DbManager from "../whiz/entities/DbManager";
-import LoginManager from "../whiz/sessions/LoginManager";
-import EnvUtil from "../whiz/util/EnvUtil";
+import DbManager from "../pepits/entities/DbManager";
+import LoginManager from "../pepits/sessions/LoginManager";
+import EnvUtil from "../pepits/util/EnvUtil";
 import EmailSender, { EmailSenderType } from "../app/EmailSender";
 import { ServerAppConst } from "../app/ServerAppDefs";
 

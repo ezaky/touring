@@ -15,7 +15,7 @@ module.exports = merge(common, {
       overlay: false // added to avoid annoying overlay for abort/cancel error
     },
     proxy: [{
-        context: ["/touring", "/pepits", "/whiz"],
+        context: ["/touring", "/pepits"],
         target: 'http://localhost:9000', // see index.ts in server
         secure: false
       }]

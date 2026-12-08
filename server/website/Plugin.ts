@@ -1,7 +1,7 @@
-import { WhizPlugin, PageExtension, EntityTypeExtension, EntityTypesPointId, PluginConst, UnhostedPagesPointId } from "shared/whiz/plugins/PluginDefs"
-import FieldType from "shared/whiz/entities/FieldType";
+import { PepitsPlugin, PageExtension, EntityTypeExtension, EntityTypesPointId, PluginConst, UnhostedPagesPointId } from "shared/pepits/plugins/PluginDefs"
+import FieldType from "shared/pepits/entities/FieldType";
 
-const plugin:WhizPlugin = {
+const plugin:PepitsPlugin = {
     id: "touring.home",
 
     extensions: [

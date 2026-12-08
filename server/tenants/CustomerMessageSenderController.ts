@@ -1,9 +1,9 @@
 import EmailSender, { EmailSenderType } from "../app/EmailSender";
-import { ControllerContext } from "../whiz/controllers/ControllerDefs";
+import { ControllerContext } from "../pepits/controllers/ControllerDefs";
 import { Request as ExpressRequest } from "express";
 import * as _ from "lodash-es";
 import { ServerAppConst } from "../app/ServerAppDefs";
-import SessionsManager from "../whiz/sessions/SessionsManager";
+import SessionsManager from "../pepits/sessions/SessionsManager";
 import CustomerMessageReason from "shared/tenants/CustomerMessageReason";
 
 const SupportSubject = "Support Request";

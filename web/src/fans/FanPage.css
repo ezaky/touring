@@ -50,10 +50,10 @@ fan-page .performer-subtitle {
   color: var(--wa-color-text-quiet);
   line-height: 1.4;
 }
-fan-page whiz-dialog .dialog-footer {
+fan-page pepits-dialog .dialog-footer {
   text-align: center;
 }
-fan-page whiz-dialog .dialog-footer wa-button {
+fan-page pepits-dialog .dialog-footer wa-button {
   width: 100%;
 }
 fan-page .form-footnote {

@@ -1,7 +1,7 @@
-import { Entity } from "shared/whiz/entities/QueryDefs";
-import QueryCommand from "../whiz/entities/QueryCommand";
-import { Operator } from "shared/whiz/entities/Operator";
-import GeoUtil from "../whiz/util/GeoUtil";
+import { Entity } from "shared/pepits/entities/QueryDefs";
+import QueryCommand from "../pepits/entities/QueryCommand";
+import { Operator } from "shared/pepits/entities/Operator";
+import GeoUtil from "../pepits/util/GeoUtil";
 
 const TourStopEntityType = "touring.tourStop";
 
