@@ -1,11 +1,10 @@
-import BaseComponent from "../pepits/components/BaseComponent";
+import BaseComponent from "../components/BaseComponent";
 import { html, render as renderLit } from 'lit-html';  
 import '@web.awesome.me/webawesome-pro/dist/components/toast/toast.js';
-import '../pepits/components/ConfirmationDialog';
+import '../components/ConfirmationDialog';
+import AppUtil from '../app/AppUtil';
 
-import AppUtil from '../pepits/app/AppUtil';
-
-export default class TouringApp extends BaseComponent {
+export default class PepitsApp extends BaseComponent {
     render() {
         renderLit(html`
             <div class="app-content"></div>
@@ -16,4 +15,4 @@ export default class TouringApp extends BaseComponent {
         AppUtil.appToast = this.querySelector("wa-toast"); 
     }
 }
-customElements.define("touring-app", TouringApp);
+customElements.define("pepits-app", PepitsApp);
